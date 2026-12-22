@@ -1,27 +1,333 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>8a80artes</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        img {
-            max-width: 80%;
-            max-height: 70vh;
-            object-fit: contain;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8a80'artes</title>
+<meta name="description" content="8a80'artes: artes, desenho e artesanato dos 8 aos 80 anos. Página em construção.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="8a80'artes">
+<meta property="og:description" content="Artes, desenho e artesanato dos 8 aos 80 anos. Em construção.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='2.5'%3E%3Ccircle cx='16' cy='9.5' r='6.5'/%3E%3Ccircle cx='16' cy='22.5' r='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:#000;font:400 20px/1.4 Jost,"Century Gothic",Futura,sans-serif;overflow:hidden}
+h1,h2,p{margin:0}
+#home{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#art{position:absolute;inset:0;width:100%;height:100%;fill:none}
+/* cada linha é uma ligação: ao deslizar engrossa, as outras recuam */
+#lines,#over,#laces,#halos{transition:opacity .2s}
+#art.has #lines,#art.has #over{opacity:.16}
+#art.has #laces,#art.has #halos{opacity:0}
+#menu path{fill:var(--c);opacity:0;transition:opacity .15s}
+#menu a.on path{opacity:1}
+#menu a{outline:0;-webkit-tap-highlight-color:transparent}
+#home.hit{cursor:pointer}
+/* entrada: as linhas correm da margem do ecrã até aos círculos */
+#veus path{stroke-dasharray:1;animation:run 5s cubic-bezier(.45,.05,.35,1)}
+#laces g,#halos g{animation:show .25s backwards}
+#art.still *{animation:none!important}
+#over{animation:show .8s 4.8s backwards}
+@keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}}
+#txt{position:absolute;pointer-events:none;white-space:nowrap;line-height:1}
+#txt{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg)}
+/* página aberta */
+#page{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:max(24px,5vmin);background:var(--c);color:var(--t);overflow:auto}
+#page[hidden]{display:none}
+#page>*{transition:opacity .35s}
+#page.move>*{opacity:0;transition:none}
+#page a{color:inherit;display:inline-block;padding:8px 0;text-underline-offset:5px}
+#page a:focus-visible{outline:3px solid;outline-offset:4px}
+#page svg{display:block;width:150px;fill:none;stroke:currentColor;stroke-width:18}
+#page h2{font-weight:500;font-size:clamp(40px,9vw,120px);line-height:1;outline:0}
+#page p{font-size:clamp(20px,2.4vw,30px);margin-top:14px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <img src="8a80artes-logo.jpg" alt="8a80artes">
+<main id="home">
+  <h1 style="position:absolute;opacity:0;pointer-events:none">8a80'artes</h1>
+  <svg id="art" viewBox="162 500 1608 1000" role="navigation" aria-label="Páginas">
+    <defs><clipPath id="holes"></clipPath></defs>
+    <defs id="veus"></defs>
+    <g id="lines"></g>
+    <g id="over"></g>
+    <g id="menu"></g>
+    <!-- Logótipo 8a80'artes em vetor -->
+    <g id="halos"></g>
+    <g id="logo" stroke="#000" stroke-width="13.2">
+      <circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/>
+      <circle cx="711.2" cy="966" r="127.3"/>
+      <circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/>
+      <circle cx="1348" cy="842.5" r="245.4"/>
+      <path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/>
+      <path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/>
+      <path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/>
+      <path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/>
+    </g>
+    <g id="laces"></g>
+  </svg>
+  <p id="txt">Em construção...</p>
+</main>
+<section id="page" hidden>
+  <a href="#inicio" aria-label="Voltar ao início"><svg viewBox="322 577 1288 778"></svg></a>
+  <div><h2 tabindex="-1">Em construção...</h2></div>
+  <a href="#inicio">Voltar ao início</a>
+</section>
+
+<script>
+{
+  // AS LINHAS: endereço da página, cor da linha, cor do texto (os nomes ficam para depois)
+  const PAGES=[
+    ['pagina-1','#d8291f','#fff'],  // vermelha
+    ['pagina-2','#ff8a00','#000'],  // laranja
+    ['pagina-3','#ffc800','#000'],  // amarela
+    ['pagina-4','#43a838','#000'],  // verde
+    ['pagina-5','#1c69d4','#fff'],  // azul
+    ['pagina-6','#14b8b4','#000'],  // turquesa
+    ['pagina-7','#ff8fb6','#000'],  // rosa
+    ['pagina-8','#6a3fc0','#fff']]; // violeta
+  // Desenho: W = espessura das linhas (igual à do logótipo), R e G = raios dos círculos pequenos e do grande
+  const W=3.7,R=127.3,G=245.4,PI=Math.PI,H=R/2,C=R*Math.sin(PI/3),$=q=>document.querySelector(q);
+  const home=$('#home'),art=$('#art'),menu=$('#menu'),page=$('#page'),logo=$('#logo');
+  $('#page svg').innerHTML=logo.innerHTML;
+  menu.innerHTML=PAGES.map(([id,c],i)=>`<a href="#${id}" aria-label="Página ${i+1}" style="--c:${c}"><path/></a>`).join('');
+  const links=[...menu.children];
+  $('#holes').innerHTML=[...logo.querySelectorAll('circle')].filter((_,j)=>j!==2).map(c=>c.outerHTML).join('');
+
+  const X=[456.5,711.2,966],Q=[711.3,966,1220.6],GX=1348,GY=842.5,mod=(a,b)=>((a%b)+b)%b;
+  const arc=(x,y,a,b)=>Array.from({length:17},(_,t)=>[x+R*Math.cos(a+(b-a)*t/16),y+R*Math.sin(a+(b-a)*t/16)]);
+  const rx=y=>GX+Math.sqrt(G*G-(y-GY)**2),lx=y=>GX-Math.sqrt(G*G-(y-GY)**2);
+
+  // PASSAGENS: cada cor é um só fio. As saídas de um círculo são as entradas do seguinte
+  const top=x=>GY-Math.sqrt(G*G-(x-GX)**2),edge=y=>Math.sqrt(R*R-y*y),faixa=n=>(n-1.5)*13;
+  const toG=(x,y,o)=>{const f=Math.atan2(GY-y,GX-x),d=o*15.5,u=f+Math.asin(d/R),v=f+PI-Math.asin(d/G);return[[R*Math.cos(u),R*Math.sin(u)],[GX+G*Math.cos(v),GY+G*Math.sin(v)]]};
+  const OUT={};[4,3,1,2].forEach((i,n)=>OUT[i]=toG(X[2],Q[1],n-1.5));const PY=Q[0]+17;
+  // no «0»: ponto de entrada, direção; ponto de saída, direção (sempre para dentro)
+  const u=-.312,GATE=[
+    [[lx(Q[0]),Q[0]],[1,0],[1475,top(1475)],[0,1]],
+    [OUT[1][1],[Math.cos(u),Math.sin(u)],[GX,GY-G],[0,1]],
+    [OUT[2][1],[Math.cos(u),Math.sin(u)],[rx(824),824],[-1,0]],
+    [OUT[3][1],[Math.cos(u),Math.sin(u)],[rx(985),985],[-1,0]],
+    [OUT[4][1],[Math.cos(u),Math.sin(u)],[rx(700),700],[-1,0]],
+    [[lx(Q[0]+34),Q[0]+34],[1,0],[rx(788),788],[-1,0]],
+    [[lx(PY),PY],[1,0],[rx(860),860],[-1,0]],
+    [[GX-R,top(GX-R)],[0,1],[rx(896),896],[-1,0]]];
+  // regra: cada cor entra e sai pelo mesmo lado do ecrã, ou por lados vizinhos; nunca por lados opostos
+  const ways=(L,T,Z,B)=>[
+    [0,[[L,Q[0]],[X[0]-R,Q[0]]]],[0,[[X[0]+R,Q[0]],[X[2]-R,Q[0]]]],[0,[[X[2]+R,Q[0]],[lx(Q[0]),Q[0]]]],[0,[[1475,T],[1475,top(1475)]]],
+    [1,[[X[0],T],[X[0],Q[0]-R]]],[1,[[GX,T],[GX,GY-G]]],
+    [2,[[X[1]-11,T],[X[1]-11,Q[1]-edge(11)]]],[2,[[Z,824],[rx(824),824]]],
+    [3,[[L,Q[1]],[X[0]-R,Q[1]]]],[3,[[1722,B],...arc(1722-R,985+R,0,-PI/2),[rx(985),985]]],
+    
+    [4,[[X[1]+11,T],[X[1]+11,Q[1]-edge(11)]]],[5,[[X[2],T],[X[2],Q[0]-R]]],[5,[[X[2]+edge(34),Q[0]+34],[lx(Q[0]+34),Q[0]+34]]],[4,[[1722,T],...arc(1722-R,700-R,0,PI/2),[rx(700),700]]],
+    ...[4,3,1,2].map(i=>[i,[[X[2]+OUT[i][0][0],Q[1]+OUT[i][0][1]],OUT[i][1]]]),
+    [5,[[Z,788],[rx(788),788]]],
+    [6,[[X[2]-H,T],[X[2]-H,Q[0]-C]]],[6,[[X[2]+edge(17),PY],[lx(PY),PY]]],[6,[[Z,860],[rx(860),860]]],
+    [7,[[GX-R,T],[GX-R,top(GX-R)]]],[7,[[Z,896],[rx(896),896]]]];
+
+  const D=p=>{let c='M';return p.map(q=>{if(!q){c='M';return''}const o=c+q[0].toFixed(1)+' '+q[1].toFixed(1);c='L';return o}).join('')};
+  const st=(p,c,w)=>`<path d="${D(p)}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" pathLength="1"/>`;
+  const cut=(p,l,a,b)=>{const at=z=>{let j=1;while(j<l.length-1&&l[j]<z)j++;const m=(z-l[j-1])/(l[j]-l[j-1]||1);return[0,1].map(i=>p[j-1][i]+(p[j][i]-p[j-1][i])*m)};
+    return[at(a),...p.filter((_,j)=>l[j]>a&&l[j]<b),at(b)]};
+
+  const long=p=>{const l=[0];for(let j=1;j<p.length;j++)l.push(l[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));return l};
+  const strand=(p,i)=>{const l=long(p);return{p,l,x:[],parts:[{i,p,l}]}};
+  // um fio: contorno branco, cor e, dentro dos círculos, a torção da lã
+  const pt=(p,c,w,e='')=>`<path d="${D(p)}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+  // FITA: linha que engrossa e afina ao longo do percurso. Em cada sítio do desenho cada cor tem a sua largura
+  const fino=Math.max(1.6,.8*1288/Math.min(innerWidth*.8,820,innerHeight*.95)),largura=(i,x,y)=>Math.max(fino,W*(.4+1.3*(.5+.33*Math.sin(x*.0125+y*.009+i*2.3)+.17*Math.sin(x*.021-y*.017+i*1.1))**1.35));
+  const contorno=(p,i,mais=0,vezes=1)=>{const q=[p[0]];for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],m=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/9);for(let k=1;k<=m;k++)q.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m])}
+    const e=[],d=[];let ux=1,uy=0;q.forEach((c,j)=>{const a=q[Math.max(0,j-1)],b=q[Math.min(q.length-1,j+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1]);if(m>.01){ux=(b[0]-a[0])/m;uy=(b[1]-a[1])/m}
+      const h=(largura(i,c[0],c[1])*vezes+mais)/2;e.push([c[0]-uy*h,c[1]+ux*h]);d.push([c[0]+uy*h,c[1]-ux*h])});
+    return D([...e,...d.reverse()])+'Z'};
+  const fita=(p,i,mais,cor)=>`<path d="${contorno(p,i,mais)}" fill="${cor||PAGES[i][1]}"/>`;
+  const twist=(p,w)=>pt(p,'#000',w,'stroke-opacity=".2" stroke-dasharray="2.2 5.2"');
+  const yarn=(p,i,w,fio=true)=>{const l=long(p),n=l[l.length-1];return(fio?pt(n>8?cut(p,l,3,n-3):p,'#fff',w+4.5):'')+pt(p,PAGES[i][1],w)+''};
+
+  // dá a cada cruzamento a sua ordem: ora por cima, ora por baixo
+  function tie(all,z0,hold,fio){
+    // cruzamentos entre linhas
+    const E=all.flatMap((s,n)=>s.p.slice(1).map((b,j)=>({n,j,a:s.p[j],b})));
+    for(let m=0;m<E.length;m++)for(let q=m+1;q<E.length;q++){const e=E[m],f=E[q];if(e.n===f.n&&f.j-e.j<4)continue;
+      if(Math.max(e.a[0],e.b[0])<Math.min(f.a[0],f.b[0])||Math.max(f.a[0],f.b[0])<Math.min(e.a[0],e.b[0])||Math.max(e.a[1],e.b[1])<Math.min(f.a[1],f.b[1])||Math.max(f.a[1],f.b[1])<Math.min(e.a[1],e.b[1]))continue;
+      const r=[e.b[0]-e.a[0],e.b[1]-e.a[1]],s=[f.b[0]-f.a[0],f.b[1]-f.a[1]],z=r[0]*s[1]-r[1]*s[0];if(!z||(e.n===f.n&&Math.abs(z)<.3*Math.hypot(...r)*Math.hypot(...s)))continue;
+      const g=[f.a[0]-e.a[0],f.a[1]-e.a[1]],t=(g[0]*s[1]-g[1]*s[0])/z,o=(g[0]*r[1]-g[1]*r[0])/z;if(t<0||t>=1||o<0||o>=1)continue;
+      const c={up:null,same:e.n===f.n},A=all[e.n],B=all[f.n];
+      A.x.push({c,me:0,z:A.l[e.j]+t*Math.hypot(...r)});B.x.push({c,me:1,z:B.l[f.j]+o*Math.hypot(...s)})}
+    // ora por cima, ora por baixo
+    let over='';
+    all.forEach(s=>{let was=false;s.x.sort((a,b)=>a.z-b.z).forEach(q=>{if(q.c.up===null)q.c.up=was?1-q.me:q.me;was=q.c.up===q.me;
+      if(was){const i=s.parts.find(a=>a.l[a.l.length-1]>=q.z).i;over+=fita(cut(s.p,s.l,q.z-hold+2,q.z+hold-2),i,3.4,'#fff')+fita(cut(s.p,s.l,q.z-hold,q.z+hold),i)}})});
+    return over}
+
+  // OS FIOS DENTRO DO 8a80
+  const threads=PAGES.map(()=>[]);let cloth='';
+  const keep=(p,i)=>{threads[i].push(p);return p};
+
+  // cada trabalho fica recortado pelo seu círculo
+  const inside=(x,y,make)=>{const was=cloth,n=threads.map(t=>t.length);cloth='';make(x,y);
+    threads.forEach((t,i)=>{const out=[];for(const p of t.splice(n[i])){let on=null;const l=long(p);
+      for(let z=0;z<l[l.length-1];z+=4){const c=cut(p,l,z,z+.1)[0];if(Math.hypot(c[0]-x,c[1]-y)<R)(on||out.push(on=[])&&on).push(c);else on=null}}
+      t.push(...out.filter(p=>p.length>1))});
+    const id='c'+x.toFixed(0)+y.toFixed(0);cloth=was+`<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#${id})">${cloth}</g>`};
+
+  const run=(n,f)=>Array.from({length:n+1},(_,j)=>f(j/n)),ease=(t,z)=>{const e=Math.min(1,Math.min(t,1-t)/z);return e*e*(3-2*e)};
+  const soft=(p,r)=>{const o=[p[0]];for(let j=1;j<p.length-1;j++){const[a,b,c]=[p[j-1],p[j],p[j+1]],
+      to=q=>{const d=Math.hypot(q[0]-b[0],q[1]-b[1])||1,m=Math.min(r,d/2)/d;return[b[0]+(q[0]-b[0])*m,b[1]+(q[1]-b[1])*m]},u=to(a),v=to(c);
+      for(let t=0;t<=1;t+=.125)o.push([0,1].map(z=>(1-t)**2*u[z]+2*t*(1-t)*b[z]+t*t*v[z]))}
+    o.push(p[p.length-1]);return o};
+  // junta os fios de um círculo: cada um é a própria linha que entrou
+  const work=(cx,cy,list,w=W)=>inside(cx,cy,(x,y)=>{const b=list.map(([i,p])=>strand(keep(p.map(q=>[x+q[0],y+q[1]]),i),i));
+    cloth+=b.map(o=>fita(o.p,o.parts[0].i)).join('')+tie(b,w,14,true)});
+
+  const macio=(p,n=5)=>{for(let k=0;k<n;k++)p=p.map((c,j)=>{const h=Math.min(2,j,p.length-1-j);let x=0,y=0;for(let q=-h;q<=h;q++){x+=p[j+q][0];y+=p[j+q][1]}return[x/(2*h+1),y/(2*h+1)]});return p};
+  const denso=p=>{const l=long(p),n=Math.round(l[l.length-1]/3);return run(n,t=>cut(p,l,t*l[l.length-1]*.9999,l[l.length-1])[0])};
+  const argolas=(base,alto,n=3,p=62,largo=32)=>run(n*57,t=>{const q=(t*2-1)*n*PI,f=q+(n%2?0:PI);return[p*q/2/PI-largo*Math.sin(f),base-alto*(1+Math.cos(f))]});
+  // DESENHOS: cada um leva o fio de (-1,0) a (1,0); em(...,true) roda-o para descer de cima para baixo
+  const em=(p,v)=>p.map(([a,b])=>v?[-b*R,a*R]:[a*R,b*R]);
+  const trama=soft([[-1,0],[-.77,0],[-.77,-.36],[.57,-.36],[.57,0],[-.57,0],[-.57,.36],[.77,.36],[.77,0],[1,0]],.18);
+  const zigue=[[-1,0],[-.66,-.5],[-.22,.64],[.22,-.64],[.66,.5],[1,0]];
+  const esse=run(80,t=>{const q=2*t-1;return[q,-.42*Math.sin(PI*q)]});
+  const onda=run(120,t=>{const q=2*t-1;return[q,.78*(1-q*q)*Math.sin(3*PI*q)]});
+  const malha=(n,y,p=42,h=27)=>run(n*40,t=>{const q=t*n*2*PI;return[-p*n/2+p*q/2/PI+p*.12*Math.sin(2*q),y+h*Math.cos(q)]});
+  // 1.º «8», em cima: ondas que se cruzam, vermelha na horizontal e laranja na vertical
+  work(X[0],Q[0],[[1,em(onda,true)],[0,em(onda)]]);
+  // 1.º «8», em baixo: trama do verde com o laranja, que vem de cima e sai para o «a»
+  work(X[0],Q[1],[
+    [1,soft([[0,-R],[0,-98],[46,-98],[46,72],[0,72],[0,-72],[-46,-72],[-46,102],[62,102],[106,50],[114,7],[edge(7),7]],23)],
+    [3,soft([[-R,0],[-98,0],[-98,-46],[72,-46],[72,0],[-72,0],[-72,46],[88,46],[100,-7],[edge(7),-7]],23)]]);
+  // «a»: novelo. Verde, laranja, amarelo e azul enrolam-se em voltas que enchem o círculo todo
+  inside(X[1],Q[1],(x,y)=>{
+    const N=300,P=15,fios=[[3,-R,-7,1,0,180,1,faixa(1),.80],[1,-R,7,1,0,146,-1,faixa(2),.88],[2,-11,-edge(11),0,1,-104,-1,faixa(3),.96],[4,11,-edge(11),0,1,-58,1,faixa(0),.90]].map(([i,a,b,dx,dy,al,d,sai,fim])=>{
+      const A=al*PI/180,volta=(i===3||i===4?2:0)*PI+mod(-A*d,2*PI)+(i===1?2*PI:0);
+      return[i,macio(run(N,t=>{const w=ease(t,.07),q=d*volta*t,M=112,m=M*(.34+(fim-.34)*t**.9),c=M*Math.cos(q),s=m*Math.sin(q),
+        far=Math.min(t,1-t)*900,[ex,ey]=t<.5?[a+dx*far,b+dy*far]:[edge(sai)-far,sai];
+        return[x+(c*Math.cos(A)-s*Math.sin(A))*w+ex*(1-w),y+(c*Math.sin(A)+s*Math.cos(A))*w+ey*(1-w)]}),4)]});
+    fios.forEach(([i,p])=>keep(p,i));
+    for(let n=0;n<N;n+=P)for(let q=0;q<4;q++){const[i,f]=fios[(q+n/P)%4],p=f.slice(Math.max(0,n-1),n+P+2);cloth+=fita(p,i,3.5,'#fff')+fita(p,i)}
+  });
+  // 2.º «8», em cima: duas curvas e um laço rosa: entra por cima, dá uma volta, cruza-se uma vez e sai com o vermelho
+  const laco=run(200,t=>{const g=(-80+448*t)*PI/180,e=Math.max(0,(t-.72)/.28),z=66+(R-66)*(e*e*(3-2*e));return[z*Math.cos(g),z*Math.sin(g)]});
+  work(X[2],Q[0],[[0,em(esse)],[5,macio(denso([...em(esse,true).slice(0,66),[44,92],[78,88],[104,56],[edge(34),34]]),4)],[6,macio([...denso([[-H,-C],[-H,-98],[-44,-78],[-14,-68]]),...laco.slice(4)],8)]]);
+  // 2.º «8», em baixo: rede. Cada cor cruza-se com a vizinha
+  const rede=(p,n,i,z=0)=>run(110,t=>{const o=OUT[i][0],w=z&&t<.5?1:ease(t,.2),x=p[0]+(o[0]-p[0])*t;return[x,(p[1]+(o[1]-p[1])*t)*(1-w)+w*((n-1.5)*43-4+29*Math.sin((x+R)/(2*R)*5*PI+n*PI))]});
+  work(X[2],Q[1],[
+    ...[4,3,1,2].map((i,n)=>[i,rede([-edge(faixa(n)),faixa(n)],n,i)])]);
+
+  // «0»: mecha desfeita. Cada cor entra, dá voltas largas e sai pela outra margem
+  { const N=260,P=20,raio=[172,150,112,188,128,160,92,66],mecha=GATE.map(([p0,d0,p1,d1],i)=>{
+        const a=Math.atan2(p0[1]-GY,p0[0]-GX),b=Math.atan2(p1[1]-GY,p1[0]-GX),d=[1,-1,-1,1,1,-1,1,-1][i];
+        let volta=mod((b-a)*d,2*PI);if(volta<3.8)volta+=2*PI;
+      return macio(run(N,t=>{const w=ease(t,.2),far=Math.min(t,1-t)*420,[x,y]=t<.5?p0:p1,[dx,dy]=t<.5?d0:d1,g=a+d*volta*t,
+          z=raio[i]+26*Math.sin(2*g+i*2.1)+8*Math.sin(3*g+i),cx=GX+34*Math.cos(i*2.4+.6),cy=GY+34*Math.sin(i*2.4+.6);
+        return[(cx+z*Math.cos(g))*w+(x+dx*far)*(1-w),(cy+z*Math.sin(g))*w+(y+dy*far)*(1-w)]}),12)});
+    mecha.forEach(keep);
+    for(let n=0;n<N;n+=P)for(let q=0;q<8;q++){const i=(q*3+n/P*5)%8,p=mecha[i].slice(Math.max(0,n-1),n+P+2);cloth+=fita(p,i,3,'#fff')+fita(p,i)}
+  }
+
+  // em que segundo da abertura é que a linha chega a uma certa parte do percurso (0 a 1)
+  const quando=f=>{let a=0,b=1;for(let n=0;n<24;n++){const t=(a+b)/2,y=3*(1-t)**2*t*.05+3*(1-t)*t*t+t**3;y<f?a=t:b=t}return 5*(3*(1-a)**2*a*.45+3*(1-a)*a*a*.35+a**3)};
+  let k=1,x0=0,y0=0,dots=[],linhas=[];
+  function draw(){
+    const w=innerWidth,hh=innerHeight;
+    k=Math.min(w*.8,820,hh*.95)/1288;
+    x0=966-w/k/2;y0=966-hh/k*.48;
+    art.setAttribute('viewBox',`${x0} ${y0} ${w/k} ${hh/k}`);
+    const all=[...ways(x0-20,y0-20,x0+w/k+20,y0+hh/k+20).map(([i,p])=>strand(p,i))];
+    const over=tie(all,W,15,false);
+    const bits=all.flatMap(s=>s.parts);
+    // junta os troços de cada cor, pela ordem em que se tocam
+    const full=PAGES.map((_,i)=>{const rest=[...bits.filter(b=>b.i===i).map(b=>b.p),...threads[i]];let way=rest.shift().slice();
+      while(rest.length){const e=way.at(-1),d=p=>Math.hypot(p[0]-e[0],p[1]-e[1]);let b=0,m=1e9,flip=false;
+        rest.forEach((p,j)=>{const u=d(p[0]),v=d(p[p.length-1]);if(Math.min(u,v)<m){m=Math.min(u,v);b=j;flip=v<u}});
+        const p=rest.splice(b,1)[0];way=way.concat(m>12?[null]:[],flip?[...p].reverse():p)}
+      return way});
+    $('#veus').innerHTML=full.map((p,i)=>`<mask id="veu${i}" maskUnits="userSpaceOnUse" x="${x0}" y="${y0}" width="${w/k}" height="${hh/k}">${st(p,'#fff',Math.max(W*2.1,fino+4))}</mask>`).join('');
+    $('#lines').innerHTML=full.map((p,i)=>`<g mask="url(#veu${i})">${fita(p,i)}</g>`).join('');
+    $('#over').innerHTML=bits.filter(b=>!threads[b.i].includes(b.p)).map(b=>fita(b.p,b.i)).join('')+`<g clip-path="url(#holes)">${cloth}</g>`+over;
+    // entrelaçar com o preto do 8a80: em cada passagem pelo traço, a cor vai ora por cima ora por baixo
+    const aros=[[X[0],Q[0],R],[X[0],Q[1],R],[X[1],Q[1],R],[X[2],Q[0],R],[X[2],Q[1],R],[GX,GY,G]];
+    let halos='';$('#laces').innerHTML=full.map((p,i)=>{const l=long(p),z=[];
+      for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j];
+        for(const[x,y,q]of aros){const u=Math.hypot(a[0]-x,a[1]-y)-q,v=Math.hypot(b[0]-x,b[1]-y)-q;if(u*v<=0&&u!==v){const f=u/(u-v),px=a[0]+(b[0]-a[0])*f,py=a[1]+(b[1]-a[1])*f,n=Math.hypot(b[0]-a[0],b[1]-a[1]);
+          // seno do ângulo entre a cor e o aro: quanto mais rasante, maior o espaço branco
+          const s=Math.max(.45,Math.abs(((b[0]-a[0])*(px-x)+(b[1]-a[1])*(py-y))/n/q)),g=Math.atan2(py-y,px-x),m=(largura(i,px,py)/2+5)/s/q;
+          z.push([l[j-1]+(l[j]-l[j-1])*f,Array.from({length:9},(_,k)=>[x+q*Math.cos(g-m+m*k/4),y+q*Math.sin(g-m+m*k/4)])])}}}
+      const nos=[];z.sort((a,b)=>a[0]-b[0]).forEach(([q,h])=>{const k=nos.at(-1);k&&q-k[1]<48?(k[1]=q,k[2].push(h)):nos.push([q,q,[h]])});
+      return nos.map(([a,b,h],n)=>{const atraso=`style="animation-delay:${quando((a-10)/l.at(-1)).toFixed(2)}s"`;
+        // por baixo: o preto fica inteiro e ganha um espaço branco dos dois lados
+        if((n+i)%2){halos+=`<g ${atraso}>${h.map(p=>pt(p,'#fff',21)).join('')}</g>`;return''}
+        const c=macio(denso(cut(p,l,a-32,b+32)),12);return`<g ${atraso}>${fita(c.slice(4,-4),i,6.4,'#fff')+fita(c,i)}</g>`}).join('')}).join('');$('#halos').innerHTML=halos;
+    linhas=full;
+    links.forEach((a,i)=>a.firstChild.setAttribute('d',contorno(full[i],i,0,1.9)));
+    // pontos para saber que linha está debaixo do rato ou do dedo
+    dots=[...bits,...threads.flatMap((t,i)=>t.map(p=>({p,l:long(p),i})))].flatMap(s=>{const o=[];for(let j=1;j<s.p.length;j++){const d=s.l[j]-s.l[j-1],n=Math.ceil(d/10);for(let q=0;q<n;q++)o.push([s.p[j-1][0]+(s.p[j][0]-s.p[j-1][0])*q/n,s.p[j-1][1]+(s.p[j][1]-s.p[j-1][1])*q/n,s.i])}return o});
+// «Em construção...» na vertical, à direita do logótipo
+    const t=$('#txt'),f=Math.max(16,Math.min(22,w*.017)),base=(1354.6-y0)*k,room=(1354.6-1036)*k;
+    t.style.fontSize=f+'px';if(t.offsetHeight>room)t.style.fontSize=Math.max(10,f*room/t.offsetHeight)+'px';
+    t.style.left=(1658-x0)*k+'px';t.style.top=base-t.getBoundingClientRect().height+'px'; // acaba na base do «artes»
+  }
+  draw();document.fonts?.ready.then(draw);addEventListener('resize',()=>{art.classList.add('still');draw()});
+
+  // Deslizar: acende a linha mais próxima; as outras recuam
+  let on=-1,px=innerWidth/2,py=innerHeight/2;
+  const set=i=>{on=i;links.forEach((a,n)=>a.classList.toggle('on',n===i));art.classList.toggle('has',i>=0);home.classList.toggle('hit',i>=0)};
+  const at=e=>{px=e.clientX;py=e.clientY;const x=x0+px/k,y=y0+py/k,d=PAGES.map(()=>1e9);
+    for(const p of dots){const q=(p[0]-x)**2+(p[1]-y)**2;if(q<d[p[2]])d[p[2]]=q}
+    const m=Math.min(...d),far=Math.max(60,26/k);if(m>far*far)return-1;
+    return on>=0&&Math.sqrt(d[on])<Math.sqrt(m)+6?on:d.indexOf(m)};
+  const go=i=>{if(i>=0)location.hash=PAGES[i][0]};
+  home.addEventListener('pointerdown',e=>set(at(e)));
+  home.addEventListener('pointermove',e=>set(at(e)));
+  home.addEventListener('pointercancel',()=>set(-1));
+  home.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(-1)});
+  home.addEventListener('pointerup',e=>{if(e.button===0)go(at(e))});
+  home.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.detail)go(links.indexOf(a));e.preventDefault()});
+  home.addEventListener('dragstart',e=>e.preventDefault());
+  links.forEach((a,i)=>{a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){px=(1348-x0)*k;py=(842-y0)*k;set(i)}});a.addEventListener('blur',()=>{if(on===i)set(-1)})});
+
+  // ABRIR E FECHAR PÁGINAS. Cada linha entra e sai por lados vizinhos, por isso fecha uma forma com a margem do ecrã.
+  // t=0: a forma fechada pela linha. t=1: a linha já saiu do ecrã e a cor ocupa tudo
+  const forma=i=>{const w=innerWidth,h=innerHeight,M=w+h,q=[];
+    for(const c of linhas[i]){const p=[(c[0]-x0)*k,(c[1]-y0)*k],u=q.at(-1);if(!u||Math.hypot(p[0]-u[0],p[1]-u[1])>3)q.push(p)}
+    const f=linhas[i].at(-1);q.push([(f[0]-x0)*k,(f[1]-y0)*k]);
+    const a=q[0],b=q.at(-1),lado=p=>p[0]<0?'e':p[0]>w?'d':p[1]<0?'c':'b',de=lado(a),para=lado(b),
+      cx=(a[0]+b[0])/2,meio=Math.abs(b[0]-a[0])/2,abre=Math.max(cx,w-cx)/meio*1.1-1;
+    return t=>{let m,ini,fim;
+      if(de===para){m=p=>[cx+(p[0]-cx)*(1+t*abre),p[1]+t*h*1.1];const A=m(a),B=m(b);ini=[[A[0],-M]];fim=[[B[0],-M]]}   // de cima para cima: desce e alarga
+      else{const dx=(de==='e'?1:-1)*w*1.1,dy=(para==='b'?-1:1)*h*1.1;m=p=>[p[0]+t*dx,p[1]+t*dy];const A=m(a),B=m(b);
+        if(de==='e'){const y=para==='b'?h+M:-M;ini=[[-M,A[1]]];fim=[[B[0],y],[-M,y]]}                                  // da esquerda: afasta-se do canto
+        else{ini=[[A[0],-M]];fim=[[w+M,B[1]],[w+M,-M]]}}                                                              // de cima para a direita: desce para a esquerda
+      return`path('M${[...ini,...q.map(m),...fim].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z')`}};
+  const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+  let anim=0,last=-1;
+  // encher: a forma ganha cor; mover: a linha desloca-se até a cor cobrir o ecrã. Ao fechar, faz o contrário
+  function mover(i,abrir,fim){
+    cancelAnimationFrame(anim);if(calmo.matches)return fim();
+    const f=forma(i),ENCHER=500,MOVER=1000,t0=performance.now();page.classList.add('move');set(i);
+    const passo=agora=>{let t=Math.min(1,(agora-t0)/(ENCHER+MOVER));const s=(abrir?t:1-t)*(ENCHER+MOVER),
+        e=Math.min(1,s/ENCHER),u=Math.max(0,(s-ENCHER)/MOVER),m=u<.5?4*u**3:1-(2-2*u)**3/2;
+      page.style.opacity=e;page.style.clipPath=f(m);
+      if(t<1)anim=requestAnimationFrame(passo);else fim()};
+    passo(t0)}
+  const limpar=()=>{page.style.opacity='';page.style.clipPath='';page.classList.remove('move')};
+  function route(first){
+    const i=PAGES.findIndex(p=>p[0]===location.hash.slice(1));
+    if(i<0){if(last<0)return;const v=last;last=-1;
+      mover(v,false,()=>{page.hidden=true;limpar();home.inert=false;set(-1);links[v].focus({preventScroll:true})});return}
+    const[,c,t]=PAGES[i];last=i;home.inert=true;page.hidden=false;page.style.setProperty('--c',c);page.style.setProperty('--t',t);
+    if(first)return;
+    mover(i,true,()=>{limpar();$('#page h2').focus()});
+  }
+  addEventListener('hashchange',()=>route());route(true);
+}
+</script>
 </body>
 </html>
