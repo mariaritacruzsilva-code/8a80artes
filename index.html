@@ -29,15 +29,17 @@ h1,h2,p{margin:0}
 #menu a{outline:0;-webkit-tap-highlight-color:transparent}
 #home.hit{cursor:pointer}
 /* entrada: as linhas correm da margem do ecrã até aos círculos */
-#veus path{stroke-dasharray:1;animation:run 5s cubic-bezier(.45,.05,.35,1)}
-#laces g,#halos g{animation:show .25s backwards}
-#art.still *{animation:none!important}
-#over{animation:show .8s 4.8s backwards}
+/* abertura: 1. só o logótipo; 2. as linhas; 3. o texto. --p: tempo já passado (negativo), para um redesenho a meio continuar onde ia */
+#logo{animation:show .7s var(--p,0s) backwards}
+#veus path{stroke-dasharray:1;animation:run 5s calc(1.2s + var(--p,0s)) cubic-bezier(.45,.05,.35,1) backwards}
+#laces g,#halos g{animation:show .25s calc(1.2s + var(--q,0s) + var(--p,0s)) backwards}
+#over{animation:show .8s calc(6s + var(--p,0s)) backwards}
+#txt{animation:show .8s calc(6.4s + var(--p,0s)) backwards}
 @keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes show{from{opacity:0}}
 #txt{position:absolute;pointer-events:none;white-space:nowrap;line-height:1}
 /* escolha da língua, ao canto da página inicial */
-#linguas{position:absolute;left:max(12px,calc(5vmin - 12px));bottom:max(10px,calc(5vmin - 12px));display:flex;touch-action:manipulation;animation:show .8s .4s backwards}
+#linguas{position:fixed;left:max(12px,calc(5vmin - 12px));bottom:max(10px,calc(5vmin - 12px));display:flex;touch-action:manipulation;animation:show .8s calc(6.4s + var(--p,0s)) backwards}
 #linguas button{font:inherit;font-size:16px;line-height:1;color:#000;background:none;border:0;padding:14px 10px;cursor:pointer;text-underline-offset:6px;text-decoration-thickness:2px}
 #linguas button:hover,#linguas [aria-pressed=true]{text-decoration-line:underline}
 #linguas [aria-pressed=true]{font-weight:500}
@@ -74,6 +76,8 @@ h1,h2,p{margin:0}
 #projeto{position:fixed;inset:0;display:grid;place-items:center;padding:max(24px,5vmin);background:#fff;overflow:auto;cursor:pointer;transition:opacity .7s,visibility .7s}
 #projeto:not(.ver){opacity:0;visibility:hidden}
 /* rato por cima do logótipo: o texto sobrepõe-se ao desenho, que fica esbatido por trás */
+/* na abertura: igual, mas à espera do clique que leva ao conjunto */
+#projeto.entra{background:rgb(255 255 255/.88)}
 #projeto.passa{background:rgb(255 255 255/.88);pointer-events:none;transition-duration:.35s}
 #projeto p{font-size:clamp(20px,2.2vw,30px);line-height:1.45;max-width:29em;text-wrap:pretty;outline:0}
 /* carregar na mensagem do projeto: o logótipo fica pequeno, ao centro, e as linhas estendem-se até formarem círculos à volta dele */
@@ -95,7 +99,11 @@ h1,h2,p{margin:0}
 #orbita a[href]:is(:hover,:focus-visible){z-index:2}
 #orbita a[href]:is(:hover,:focus-visible) b{color:var(--c)}
 #sobre{position:absolute;opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}
+/* sem movimento, mas pela mesma ordem: logótipo, linhas uma a uma, texto */
+#lines>g{animation:show .5s calc(1.2s + var(--n)*.5s + var(--p,0s)) backwards!important}
+#over,#laces g,#halos g{animation:show .5s calc(5.6s + var(--p,0s)) backwards!important}
+#txt,#linguas{animation:show .5s calc(6.4s + var(--p,0s)) backwards!important}}
 </style>
 </head>
 <body>
@@ -122,9 +130,9 @@ h1,h2,p{margin:0}
     <g id="laces"></g>
   </svg>
   <p id="txt">Em construção...</p>
-  <div id="linguas" role="group"><button lang="en" title="English">EN</button><button lang="es" title="Español">ES</button><button lang="de" title="Deutsch">DE</button><button lang="fr" title="Français">FR</button><button lang="pt" title="Português">PT</button></div>
 </main>
 <div id="projeto"><p tabindex="-1"></p></div>
+<div id="linguas" role="group"><button lang="en" title="English">EN</button><button lang="es" title="Español">ES</button><button lang="de" title="Deutsch">DE</button><button lang="fr" title="Français">FR</button><button lang="pt" title="Português">PT</button></div>
 <section id="page" hidden>
   <!-- o nome vem da lista PALAVRAS e os textos da lista TEXTOS, mais abaixo -->
   <h2 tabindex="-1"></h2>
@@ -295,7 +303,11 @@ h1,h2,p{margin:0}
   // em que segundo da abertura é que a linha chega a uma certa parte do percurso (0 a 1)
   const quando=f=>{let a=0,b=1;for(let n=0;n<24;n++){const t=(a+b)/2,y=3*(1-t)**2*t*.05+3*(1-t)*t*t+t**3;y<f?a=t:b=t}return 5*(3*(1-a)**2*a*.45+3*(1-a)*a*a*.35+a**3)};
   let k=1,x0=0,y0=0,dots=[],linhas=[];
+  // ABERTURA: conta a partir do momento em que a página está à vista
+  let nasce=document.hidden?0:performance.now();
+  const passou=()=>nasce?performance.now()-nasce:0;
   function draw(){
+    document.documentElement.style.setProperty('--p',-passou()/1000+'s');
     const w=innerWidth,hh=innerHeight;
     k=ESCALA()/1288;
     x0=966-w/k/2;y0=966-hh/k*.5;
@@ -310,7 +322,7 @@ h1,h2,p{margin:0}
         const p=rest.splice(b,1)[0];way=way.concat(m>12?[null]:[],flip?[...p].reverse():p)}
       return way});
     $('#veus').innerHTML=full.map((p,i)=>`<mask id="veu${i}" maskUnits="userSpaceOnUse" x="${x0}" y="${y0}" width="${w/k}" height="${hh/k}">${st(p,'#fff',Math.max(W*2.1,fino+4))}</mask>`).join('');
-    $('#lines').innerHTML=full.map((p,i)=>`<g mask="url(#veu${i})">${fita(p,i)}</g>`).join('');
+    $('#lines').innerHTML=full.map((p,i)=>`<g mask="url(#veu${i})" style="--n:${i}">${fita(p,i)}</g>`).join('');
     $('#over').innerHTML=bits.filter(b=>!threads[b.i].includes(b.p)).map(b=>fita(b.p,b.i)).join('')+`<g clip-path="url(#holes)">${cloth}</g>`+over;
     // entrelaçar com o preto do 8a80: em cada passagem pelo traço, a cor vai ora por cima ora por baixo
     const aros=[[X[0],Q[0],R],[X[0],Q[1],R],[X[1],Q[1],R],[X[2],Q[0],R],[X[2],Q[1],R],[GX,GY,G]];
@@ -321,7 +333,7 @@ h1,h2,p{margin:0}
           const s=Math.max(.45,Math.abs(((b[0]-a[0])*(px-x)+(b[1]-a[1])*(py-y))/n/q)),g=Math.atan2(py-y,px-x),m=(largura(i,px,py)/2+5)/s/q;
           z.push([l[j-1]+(l[j]-l[j-1])*f,Array.from({length:9},(_,k)=>[x+q*Math.cos(g-m+m*k/4),y+q*Math.sin(g-m+m*k/4)])])}}}
       const nos=[];z.sort((a,b)=>a[0]-b[0]).forEach(([q,h])=>{const k=nos.at(-1);k&&q-k[1]<48?(k[1]=q,k[2].push(h)):nos.push([q,q,[h]])});
-      return nos.map(([a,b,h],n)=>{const atraso=`style="animation-delay:${quando((a-10)/l.at(-1)).toFixed(2)}s"`;
+      return nos.map(([a,b,h],n)=>{const atraso=`style="--q:${quando((a-10)/l.at(-1)).toFixed(2)}s"`;
         // por baixo: o preto fica inteiro e ganha um espaço branco dos dois lados
         if((n+i)%2){halos+=`<g ${atraso}>${h.map(p=>pt(p,'#fff',17/MENOR+8)).join('')}</g>`;return''}
         const c=macio(denso(cut(p,l,a-32,b+32)),12);return`<g ${atraso}>${fita(c.slice(4,-4),i,6.4,'#fff')+fita(c,i)}</g>`}).join('')}).join('');$('#halos').innerHTML=halos;
@@ -336,7 +348,7 @@ h1,h2,p{margin:0}
     const t=$('#txt');t.style.fontSize=Math.max(15,Math.min(22,innerWidth*.017))+'px';
     t.style.left=(320-x0)*k+'px';t.style.top=(1356-y0)*k+Math.max(10,24*k)+'px';
   }
-  draw();document.fonts?.ready.then(draw);addEventListener('resize',()=>{art.classList.add('still');draw()});
+  draw();document.fonts?.ready.then(draw);addEventListener('resize',draw);
 
   // Deslizar: acende a linha mais próxima; as outras recuam
   let on=-1,px=innerWidth/2,py=innerHeight/2;
@@ -349,16 +361,23 @@ h1,h2,p{margin:0}
   const zona=e=>{const x=x0+e.clientX/k,y=y0+e.clientY/k,f=6/k;return[[X[0],Q[0],R],[X[0],Q[1],R],[X[1],Q[1],R],[X[2],Q[0],R],[X[2],Q[1],R],[GX,GY,G]].some(([a,b,q])=>Math.hypot(x-a,y-b)<q+f)||(x>329-f&&x<1603+f&&y>1093-f&&y<1354+f)};
   const projeto=$('#projeto'),SEGUNDOS=18; // tempo da mensagem no ecrã; um clique fecha-a antes
   let relogio=0,desde=0;
-  const mostrar=()=>{projeto.classList.remove('passa');set(-1);home.inert=true;projeto.scrollTop=0;projeto.classList.add('ver');desde=performance.now();projeto.firstElementChild.focus({preventScroll:true});clearTimeout(relogio);relogio=setTimeout(esconder,SEGUNDOS*1000)};
+  const mostrar=()=>{semEntrada();projeto.classList.remove('passa','entra');set(-1);home.inert=true;projeto.scrollTop=0;projeto.classList.add('ver');desde=performance.now();projeto.firstElementChild.focus({preventScroll:true});clearTimeout(relogio);relogio=setTimeout(esconder,SEGUNDOS*1000)};
   const esconder=()=>{clearTimeout(espera);dentroLogo=false;if(!projeto.classList.contains('ver'))return;clearTimeout(relogio);projeto.classList.remove('ver');home.inert=!page.hidden};
   // carregar na mensagem mostra todos os círculos; sem isso, ela desaparece sozinha
   const verTodas=()=>{if(performance.now()-desde>500)location.hash='apps'};
   projeto.addEventListener('click',verTodas);projeto.addEventListener('keydown',e=>{if(e.key==='Enter')verTodas()});
   addEventListener('hashchange',esconder);addEventListener('keydown',e=>{if(e.key==='Escape')esconder()});
   const go=i=>{if(i>=0)location.hash=PAGES[i][0]};
+  // no fim da abertura, o texto aparece por cima do desenho e fica à espera do clique
+  let abrindo=true,tA=0;
+  const entrar=()=>{abrindo=false;set(-1);home.inert=true;projeto.classList.remove('passa');projeto.scrollTop=0;projeto.classList.add('entra','ver');desde=performance.now();projeto.firstElementChild.focus({preventScroll:true})};
+  const semEntrada=()=>{abrindo=false;clearTimeout(tA)};
+  const abertura=()=>{if(abrindo&&nasce)tA=setTimeout(entrar,Math.max(0,6600-passou()))};
+  document.addEventListener('visibilitychange',()=>{if(!nasce&&!document.hidden){nasce=performance.now();draw();abertura()}});
+  addEventListener('hashchange',semEntrada);
   let espera=0,dentroLogo=false;
-  const passa=sim=>{clearTimeout(espera);if(projeto.classList.contains('ver')&&!projeto.classList.contains('passa'))return;
-    if(sim)espera=setTimeout(()=>projeto.classList.add('passa','ver'),120);else projeto.classList.remove('ver')};
+  const passa=sim=>{clearTimeout(espera);if(abrindo||projeto.classList.contains('ver')&&!projeto.classList.contains('passa'))return;
+    if(sim)espera=setTimeout(()=>{projeto.classList.remove('entra');projeto.classList.add('passa','ver')},120);else projeto.classList.remove('ver')};
   home.addEventListener('pointerdown',e=>set(zona(e)?-1:at(e)));
   home.addEventListener('pointermove',e=>{const z=zona(e);set(z?-1:at(e));if(z)home.classList.add('hit');if(e.pointerType==='mouse'&&z!==dentroLogo){dentroLogo=z;passa(z)}});
   home.addEventListener('pointercancel',()=>set(-1));
@@ -649,7 +668,13 @@ h1,h2,p{margin:0}
     inicio=performance.now();cancelAnimationFrame(fio0);if(ver)orbita.classList.add('ver');dispor(inicio)}
   addEventListener('resize',()=>{if(orbita.classList.contains('ver')){medida='';preparar();cancelAnimationFrame(fio0);corrido=PASSAGEM;inicio=performance.now();if(sentido>0)dispor(inicio);else{sentido=1;dispor(inicio);sentido=-1;orbita.classList.remove('ver');home.inert=last>=0}}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#apps')location.hash='inicio'});
-  addEventListener('hashchange',()=>{route();todas()});route(true);todas();
+  // a escolha da língua só serve a página inicial
+  const soInicio=()=>{linguas.inert=last>=0||location.hash==='#apps'};
+  addEventListener('hashchange',()=>{route();todas();soInicio()});
+  // entrar ou recarregar começa sempre pelo logótipo; só o botão «anterior» do navegador volta diretamente ao conjunto
+  if(location.hash==='#apps'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='inicio'}
+  route(true);todas();soInicio();
+  if(last>=0||location.hash==='#apps'){semEntrada();nasce=-1e6;draw()}else abertura();
 }
 </script>
 </body>
