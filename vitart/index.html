@@ -106,32 +106,31 @@ main{position:relative;margin:0 auto;padding:150px 40px 90px var(--side);max-wid
 <script>
 /* A PASSAGEM da página principal para a app. As peças são as mesmas do princípio ao fim: o logótipo, o nome e a linha circular.
    Vindo da grelha (#circulo), o círculo cresce e o logótipo aparece lá dentro. Depois, igual nas duas entradas: o logótipo e o nome seguem juntos para o cabeçalho e a linha abre-se até sair do ecrã, mostrando a app.
-   Com ESCOLHA, o círculo é a página principal da app e fica à espera: 'modos' mostra Professor e Aluno (quem já chega com #professor ou #aluno segue logo); um seletor mostra os separadores que a app tem nesse momento. */
-{const COR='#d8291f',N=0,NOME="Vita'Art",SUMULA='O percurso da autora do projeto.',LOGO='<circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/>',ALVO='h1',ESCOLHA='#tabs>[role=tab]';
+   O círculo é a página principal da app e fica à espera de um clique. */
+{const COR='#d8291f',N=0,NOME="Vita'Art",SUMULA='O percurso da autora do projeto.',LOGO='<circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/>',ALVO='h1';
 const cx=document.getElementById('a80pass'),[svg,nome,sum]=cx.children,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,vizinhos=v=>{for(const e of document.body.children)if(e!==cx&&!/^(SCRIPT|STYLE|DIALOG)$/.test(e.tagName))e.inert=v};
-let falta=!!ESCOLHA&&!(ESCOLHA==='modos'&&['#professor','#aluno'].includes(location.hash));
-const fim=()=>{if(falta)return;if(ESCOLHA)vizinhos(false);cx.remove()};
-if(quieto&&!falta)fim();if(ESCOLHA||!quieto){
-  nome.textContent=NOME;sum.textContent=SUMULA;cx.addEventListener('click',fim);addEventListener('keydown',()=>cx.isConnected&&fim());
+let falta=true;window.a80fora=()=>{falta=false;fim()};const direto=/^#[a-z][a-z-]+$/.test(location.hash)&&!/^#(circulo|inicio)$/.test(location.hash); // a ligação de um desafio abre logo esse desafio
+
+const fim=()=>{if(falta)return;window.a80fora=null;vizinhos(false);cx.remove()};
+{
+  nome.textContent=NOME;sum.textContent=SUMULA;cx.addEventListener('click',e=>{if(!falta)fim();else if(!e.target.closest('a'))entra()});addEventListener('keydown',()=>cx.isConnected&&fim());
   svg.innerHTML='<path fill="'+COR+'"/><g fill="none" stroke="#000" stroke-width="26">'+LOGO+'</g>';
   const [fio,g]=svg.children,PI=Math.PI,suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2,entre=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),a=N*1.7+.6,b=N*2.3+1.1,
     grelha=location.hash==='#circulo',CRESCE=grelha?750:0,ESPERA=CRESCE+450,DURA=1500,SAI=450;
-  let w=0,h=0,X,Y,R,ms=0,antes=0,visto='',calmo=0,espera=0,alvo=null,letra=false;
+  let w=0,h=0,X,Y,R,ms=0,antes=0,visto='',calmo=0,espera=0,alvo=null,letra=false,dorme=0;
   // o nome só aparece com o tipo de letra certo, para não mudar a meio
   nome.style.opacity=sum.style.opacity=0;const pronta=()=>letra=true;setTimeout(pronta,1500);try{document.fonts.load('38px Jost').then(pronta,pronta)}catch(e){pronta()}
-  let nav,casa;
-  if(ESCOLHA){
-    casa=document.createElement('a');casa.setAttribute('aria-label',"8a80'artes, página inicial");nav=document.createElement('nav');cx.append(casa,nav);
-    const opcoes=()=>ESCOLHA==='modos'?[['Professor','prof'],['Aluno','aluno']]:[...document.querySelectorAll(ESCOLHA)].filter(e=>getComputedStyle(e).display!=='none').map(e=>[e.textContent.trim(),e]);let lista=[],nomes='';
-    nav.atualiza=()=>{lista=opcoes();const n=lista.map(o=>o[0]).join('|');if(n===nomes)return;nomes=n;nav.replaceChildren(...lista.map((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.dataset.j=j;return b}))};nav.atualiza();
-    nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(!falta)return;falta=false;const o=lista[b.dataset.j][1];vizinhos(false);if(ESCOLHA==='modos')dispatchEvent(new CustomEvent('a80escolha',{detail:o}));else o.click();calmo=espera=0;if(quieto)fim()});
-    // enquanto espera, as teclas não chegam à app que está por trás
-    addEventListener('keydown',e=>{if(falta)e.stopImmediatePropagation()},true);
-    if(ESCOLHA!=='modos')addEventListener('click',e=>{if(!cx.isConnected&&e.target.closest?.(ALVO)){e.preventDefault();e.stopImmediatePropagation();a80inicio()}},true);
-    // voltar à página principal da app: o nome, no cabeçalho
-    window.a80inicio=()=>{if(cx.isConnected)return;falta=true;alvo=null;ms=ESPERA-1;antes=calmo=espera=0;visto='';cx.style.pointerEvents='';document.body.prepend(cx);cx.animate([{opacity:0},{opacity:1}],quieto?0:350);quadro(performance.now());nav.firstChild?.focus({preventScroll:true})}}
+  // um clique em qualquer ponto (ou Enter) entra na app, na última turma usada
+  const casa=document.createElement('a');casa.setAttribute('aria-label',"8a80'artes, página inicial");cx.append(casa);
+  cx.tabIndex=0;cx.style.outline='0';cx.setAttribute('role','button');cx.setAttribute('aria-label','Entrar no '+NOME);
+  const entra=()=>{falta=false;vizinhos(false);calmo=espera=0;clearTimeout(dorme);requestAnimationFrame(quadro);if(quieto)fim()};
+  // enquanto espera, as teclas não chegam à app que está por trás
+  addEventListener('keydown',e=>{if(!falta)return;e.stopImmediatePropagation();if((e.key==='Enter'||e.key===' ')&&!e.target.closest?.('#a80pass a')){e.preventDefault();entra()}},true);
+  addEventListener('click',e=>{if(!cx.isConnected&&e.target.closest?.(ALVO)){e.preventDefault();e.stopImmediatePropagation();a80inicio()}},true);
+  // voltar à página principal da app: o nome, no cabeçalho
+    window.a80inicio=()=>{if(cx.isConnected)return;falta=true;alvo=null;ms=ESPERA-1;antes=calmo=espera=0;visto='';cx.style.pointerEvents='';document.body.prepend(cx);cx.animate([{opacity:0},{opacity:1}],quieto?0:350);quadro(performance.now());cx.focus({preventScroll:true})}
   // as mesmas medidas da subpágina da página principal
-  const medidas=()=>{w=innerWidth;h=innerHeight;const alto=ESCOLHA?Math.max(45,nav.offsetHeight+10):10;R=Math.max(70,Math.min(w*.39,(h-alto-70)*.36,260));X=w/2;Y=Math.max(R+20,(h-alto-26)/2)};
+  const medidas=()=>{w=innerWidth;h=innerHeight;const alto=10;R=Math.max(70,Math.min(w*.39,(h-alto-70)*.36,260));X=w/2;Y=Math.max(R+20,(h-alto-26)/2)};
   // a linha circular, irregular como na página principal; ao crescer, a espessura mantém-se
   const aro=q=>{const fora=[],dentro=[];for(let j=0;j<180;j++){const t=2*PI*j/180,z=q*(1+.024*Math.sin(2*t+a)+.016*Math.sin(3*t+b)+.007*Math.sin(5*t+a*2)),e=Math.max(1.6,Math.min(q,R*1.3)*(.021+.013*Math.sin(t+b)+.008*Math.sin(3*t+a)));
     for(const[l,v]of[[fora,z],[dentro,z-e]])l.push((X+v*Math.cos(t)).toFixed(2)+' '+(Y+v*Math.sin(t)).toFixed(2))}return'M'+fora.join('L')+'ZM'+dentro.reverse().join('L')+'Z'};
@@ -139,12 +138,12 @@ if(quieto&&!falta)fim();if(ESCOLHA||!quieto){
     const dt=antes?Math.min(40,agora-antes):0;antes=agora;let destino=alvo;
     // onde estão, na app, o logótipo e o nome. O círculo espera até o cabeçalho estar quieto; depois, o destino já não muda
     if(alvo){ms+=dt;if(w!==innerWidth||h!==innerHeight)return fim()}
-    else{medidas();const el=document.querySelector('#ini svg,#a80ini svg'),z=el&&el.getBoundingClientRect(),no=document.querySelector(ALVO),r=no&&no.getBoundingClientRect(),fs=no&&parseFloat(getComputedStyle(no,ALVO.startsWith('#px')?'::after':null).fontSize)||38,
+    else{medidas();const el=document.querySelector('#ini svg'),z=el&&el.getBoundingClientRect(),no=document.querySelector(ALVO),r=no&&no.getBoundingClientRect(),fs=no&&parseFloat(getComputedStyle(no,ALVO.startsWith('#px')?'::after':null).fontSize)||38,
         q=z&&z.width?{x:z.left,y:z.top,w:z.width}:{x:8,y:12,w:86},chave=[q.x,q.y,q.w,r&&r.left,r&&r.top,fs,w,h].map(Math.round).join();
       destino={fs,logo:q,x:r&&r.height?r.left:119,y:r&&r.height?r.top+(r.height-fs)/2:19};
       if(chave!==visto||!z||!z.width||!letra){visto=chave;calmo=0}else calmo+=dt;espera+=dt;
-      ms=Math.min(ms+dt,ESPERA-1);if(!falta&&(calmo>(ESCOLHA?60:250)||espera>4000))alvo=destino;
-      if(ESCOLHA){vizinhos(true);nav.atualiza();const i=document.querySelector('#ini,#a80ini');if(i&&!casa.href)casa.href=i.href}}
+      ms=Math.min(ms+dt,ESPERA-1);if(!falta&&(calmo>60||espera>4000))alvo=destino;
+      {vizinhos(true);const i=document.querySelector('#ini');if(i&&!casa.href)casa.href=i.href}}
     const t=entre(ms,ESPERA,ESPERA+DURA),c=grelha?suave(entre(ms,250,CRESCE+100)):1,esc=.62+.38*c,mix=(p,q,u)=>p+(q-p)*u;
     // a linha: cresce até ao tamanho da subpágina e, no fim, abre-se até sair do ecrã
     const longe=Math.hypot(w,h)*.62+30,ra=entre(t,.04,.8);fio.setAttribute('d',aro(mix(R*esc,longe,ra*ra*(1.6-.6*ra))));
@@ -152,20 +151,20 @@ if(quieto&&!falta)fim();if(ESCOLHA||!quieto){
     const u=suave(entre(t,.08,.8)),nx=suave(entre(t,.14,.85)),ny=suave(entre(t,.3,1)),L=destino.logo,lw0=Math.max(56,R*.46)*esc,lx=mix(X-lw0/2,L.x,u),ly=mix(Y-R*esc*.34-lw0*.604,L.y,u),k=mix(lw0,L.w,u)/1288;
     g.setAttribute('transform',`translate(${lx} ${ly}) scale(${k}) translate(-322 -577)`);g.style.opacity=grelha?entre(c,.45,1):1;
     const nw=nome.offsetWidth||1,s=Math.min(R*.5/38,R*1.62/nw)*esc;
-    nome.style.transition='opacity .25s';nome.style.opacity=letra?1:0;
+    nome.style.transition='opacity .25s,color .25s';nome.style.opacity=letra?1:0;
     nome.style.transform=`translate(${mix(X-nw*s/2,destino.x,nx)}px,${mix(Y+R*esc*.02-19*s,destino.y,ny)}px) scale(${mix(s,destino.fs/38,nx)})`;
-    sum.style.cssText=`width:${R*1.36}px;font-size:${Math.max(14,Math.min(23,R*.105))}px;transition:opacity .2s;opacity:${letra?1-entre(t,0,.14):0};transform:translate(${X-R*.68*esc}px,${Y+R*.33*esc}px) scale(${esc})`;
-    if(ESCOLHA){const v=falta&&letra;cx.style.cursor=falta?'default':'pointer';nav.style.cssText=`top:${Y+R+36}px;opacity:${v?1:0};visibility:${v?'visible':'hidden'}`;
+    sum.style.cssText=`width:${R*1.36}px;font-size:${Math.max(14,Math.min(23,R*.105))}px!important;transition:opacity .2s;opacity:${letra?1-entre(t,0,.14):0};transform:translate(${X-R*.68*esc}px,${Y+R*.33*esc}px) scale(${esc})`;
+    {const v=falta&&letra;
       casa.style.cssText=`left:${lx}px;top:${ly}px;width:${lw0}px;height:${lw0*.604}px;visibility:${v?'visible':'hidden'}`;g.style.transition='stroke .25s';g.style.stroke=v&&casa.matches(':is(:hover,:focus-visible)')?COR:'#000'}
     // só depois de o logótipo e o nome chegarem ao lugar é que o branco se levanta e mostra a app
     const f=entre(ms,ESPERA+DURA*.97,ESPERA+DURA*.97+SAI);cx.style.background=`rgb(255 255 255/${1-f})`;if(f>0)cx.style.pointerEvents='none';
-    if(ms>ESPERA+DURA+60&&f===1)fim();else requestAnimationFrame(quadro)}
-  try{quadro(performance.now())}catch(e){fim()}
+    if(ms>ESPERA+DURA+60&&f===1)fim();else if(falta&&!alvo&&letra&&ms>=ESPERA-1&&calmo>300)dorme=setTimeout(()=>requestAnimationFrame(quadro),180);else requestAnimationFrame(quadro)}
+  if(direto){falta=false;fim()}else try{quadro(performance.now())}catch(e){fim()}
 }}
 </script>
 <!--/a80pass-->
 <a id="ini" href="../" aria-label="8a80'artes, página inicial"><svg viewBox="322 577 1288 778" aria-hidden="true"><circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/></svg></a>
-<h1><button type="button">Vita'Art</button></h1><p id="obras">Ainda em construção...</p><span id="a80cred"><span title="Versão">V1.26-12-29-3</span> por <a href="mailto:geral@8a80artes.pt">8a80artes</a> no Claude Pro</span>
+<h1><button type="button">Vita'Art</button></h1><p id="obras">Ainda em construção...</p><span id="a80cred"><span title="Versão">V1.26-12-29-4</span> por <a href="mailto:geral@8a80artes.pt">8a80artes</a> no Claude Pro</span>
 <div id="tabs" role="tablist"><button role="tab" data-t="percurso" aria-selected="true"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><circle cx="19" cy="4.5" r="2.6"/></g><circle cx="4.8" cy="19" r="2.3"/><path d="M7.1 19H15a4 4 0 0 0 0-8H9a3.25 3.25 0 0 1 0-6.5h7.5"/></svg><span class="nm">Percurso</span></button><button role="tab" data-t="ami" aria-selected="false"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><path d="M12 14c-2.3-1.5-4-3-4-4.8A2.05 2.05 0 0 1 12 8.3a2.05 2.05 0 0 1 4 .9c0 1.8-1.7 3.3-4 4.8z"/></g><path d="M3 4h18v12.5h-8.5L7.5 21v-4.5H3z"/></svg><span class="nm">Amigos</span></button></div>
 <main id="percurso" role="tabpanel">
 <svg id="fio" aria-hidden="true"><path/></svg>
