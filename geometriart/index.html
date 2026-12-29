@@ -132,7 +132,7 @@ const fim=()=>{if(falta)return;window.a80fora=null;vizinhos(false);cx.remove()};
     // só depois de o logótipo e o nome chegarem ao lugar é que o branco se levanta e mostra a app
     const f=entre(ms,ESPERA+DURA*.97,ESPERA+DURA*.97+SAI);cx.style.background=`rgb(255 255 255/${1-f})`;if(f>0)cx.style.pointerEvents='none';
     if(ms>ESPERA+DURA+60&&f===1)fim();else if(falta&&!alvo&&letra&&ms>=ESPERA-1&&calmo>300)dorme=setTimeout(()=>requestAnimationFrame(quadro),180);else requestAnimationFrame(quadro)}
-  if(direto){falta=false;fim()}else try{quadro(performance.now())}catch(e){fim()}
+  if(location.hash==='#entrar'){history.replaceState(null,'',location.pathname+location.search);falta=false;ms=ESPERA-1;if(quieto)fim();else quadro(performance.now())}else if(direto){falta=false;fim()}else try{quadro(performance.now())}catch(e){fim()}
 }}
 </script>
 

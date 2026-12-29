@@ -372,11 +372,11 @@ h1,h2,p{margin:0}
   // PALAVRAS: as linhas com nome escrevem-no em cursivo na sua página.
   // Número da linha: palavra e, se já existir, o endereço da aplicação
   const PALAVRAS={
-    0:["Vita'Art",'vitart/'],
+    0:["Vita'Art",'vitart/#entrar'],
     1:["Projet'Art",''],
     2:["Kriteri'Art",'kriteriart/'],
     3:['Coworking',''],
-    4:["Geometri'Art",'geometriart/'],
+    4:["Geometri'Art",'geometriart/#entrar'],
     5:["Disciplin'Art",'disciplinart/'],
     6:["Curricul'Art",'curriculart/'],
     7:["Plan'Art",'planart/']};
@@ -643,7 +643,7 @@ h1,h2,p{margin:0}
     const ver=location.hash==='#apps',aberta=orbita.classList.contains('ver')&&sentido>0;if(ver===aberta)return;
     if(ver){centro.setAttribute('aria-label',L.inicio);
       anel.innerHTML=PAGES.map(([,c],i)=>{const[n,u]=PALAVRAS[i]||['',''];
-        return`<a ${ACESSOS[i]?`href="#${PAGES[i][0]}"`:u?`href="${u}#circulo"`:''} style="--c:${c}">${n?`<b>${n}</b><span>${L[i]}</span><span>${u?L.ainda:L.obras}</span>`:`<b class="sem">${L.obras}</b>`}</a>`}).join('');
+        return`<a ${ACESSOS[i]?`href="#${PAGES[i][0]}"`:u?`href="${u}"`:''} style="--c:${c}">${n?`<b>${n}</b><span>${L[i]}</span><span>${u?L.ainda:L.obras}</span>`:`<b class="sem">${L.obras}</b>`}</a>`}).join('');
       if(!orbita.classList.contains('ver'))corrido=0;preparar();home.inert=true;orbita.inert=false;centro.focus({preventScroll:true});aoFim=null;sentido=1}
     else{orbita.inert=true;teias.forEach(t=>t.h=t.alvo=0);sentido=-1;aoFim=()=>{orbita.classList.remove('ver');home.inert=last>=0}}
     inicio=performance.now();cancelAnimationFrame(fio0);if(ver)orbita.classList.add('ver');dispor(inicio)}
