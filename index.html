@@ -21,10 +21,10 @@ h1,h2,p{margin:0}
 #home{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
 #art{position:absolute;inset:0;width:100%;height:100%;fill:none}
 /* cada linha é uma ligação: ao deslizar engrossa, as outras recuam */
-#lines,#over,#laces,#halos{transition:opacity .2s}
-#art.has #lines,#art.has #over{opacity:.16}
+#lines,#over,#laces,#halos{transition:opacity .35s}
+#art.has #lines,#art.has #over{opacity:.1}
 #art.has #laces,#art.has #halos{opacity:0}
-#menu path{fill:var(--c);opacity:0;transition:opacity .15s}
+#menu path{fill:var(--c);opacity:0;transition:opacity .3s}
 #menu a.on path{opacity:1}
 #menu a{outline:0;-webkit-tap-highlight-color:transparent}
 #home.hit{cursor:pointer}
@@ -36,23 +36,71 @@ h1,h2,p{margin:0}
 @keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes show{from{opacity:0}}
 #txt{position:absolute;pointer-events:none;white-space:nowrap;line-height:1}
-#txt{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg)}
-/* página aberta */
-#page{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:max(24px,5vmin);background:var(--c);color:var(--t);overflow:auto}
+/* escolha da língua, ao canto da página inicial */
+#linguas{position:absolute;left:max(12px,calc(5vmin - 12px));bottom:max(10px,calc(5vmin - 12px));display:flex;touch-action:manipulation;animation:show .8s .4s backwards}
+#linguas button{font:inherit;font-size:16px;line-height:1;color:#000;background:none;border:0;padding:14px 10px;cursor:pointer;text-underline-offset:6px;text-decoration-thickness:2px}
+#linguas button:hover,#linguas [aria-pressed=true]{text-decoration-line:underline}
+#linguas [aria-pressed=true]{font-weight:500}
+#linguas button:focus-visible{outline:2px solid;outline-offset:-4px}
+/* subpágina: a cor enche o ecrã, recolhe para uma forma circular e, ao mesmo tempo, esvazia-se até ficar só uma linha de espessura irregular; lá dentro, o nome é o botão */
+#cor{position:absolute;inset:0;background:var(--c)}
+#page{position:fixed;inset:0;color:#000;overflow:hidden}
 #page[hidden]{display:none}
-#page>*{transition:opacity .35s}
-#page.move>*{opacity:0;transition:none}
-#page a{color:inherit;display:inline-block;padding:8px 0;text-underline-offset:5px}
-#page a:focus-visible{outline:3px solid;outline-offset:4px}
-#page svg{display:block;width:150px;fill:none;stroke:currentColor;stroke-width:18}
-#page h2{font-weight:500;font-size:clamp(40px,9vw,120px);line-height:1;outline:0}
-#page p{font-size:clamp(20px,2.4vw,30px);margin-top:14px}
+#page.branca{background:#fff}
+#ir{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y));color:var(--t);text-decoration:none;outline:0}
+#ir span{position:absolute;white-space:nowrap;line-height:1;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
+#page.nome #ir span{opacity:1;transition:opacity .6s,color .25s}
+#ir,#volta,#sumula{transition:color .5s}
+#page.oca :is(#ir,#volta,#sumula){color:#000}
+/* rato por cima: o preto passa à cor da linha */
+#page.oca #ir[href]:is(:hover,:focus-visible) span,#page.oca #volta:is(:hover,:focus-visible){color:var(--c)}
+/* o logótipo, pequeno, dentro do círculo e por cima do nome: volta ao início */
+#volta{position:absolute;transform:translateX(-50%);color:var(--t);outline:0;z-index:1}
+#volta svg{display:block;overflow:visible;width:100%;fill:none;stroke:currentColor;stroke-width:26}
+#volta::before{content:"";position:absolute;inset:-10px -14px}
+#baixo{position:absolute;left:0;right:0;padding:0 24px;text-align:center;font-size:clamp(17px,1.7vw,24px);line-height:1.35}
+/* a súmula, dentro do círculo e por baixo do nome */
+#sumula{position:absolute;transform:translateX(-50%);color:var(--t);text-align:center;line-height:1.3;text-wrap:balance;pointer-events:none;z-index:1}
+#obras{margin-top:8px;font-size:.85em}
+#acessos{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 44px;margin-top:10px}
+#acessos a{color:inherit;text-decoration:none;padding:5px 0;outline:0;transition:color .25s}
+#acessos a:is(:hover,:focus-visible){color:color-mix(in srgb,var(--c) 58%,#000)}
+#page :is(#volta,#sumula,#baixo){opacity:0;visibility:hidden}
+#page.nome :is(#volta,#sumula),#page.pronto #baixo{opacity:1;visibility:visible;transition:opacity .6s,visibility .6s,color .25s}
+#page h2{position:absolute;opacity:0;pointer-events:none;outline:0}
+/* só com o teclado: mostra que o logótipo está escolhido */
+#home.perto #logo{stroke-width:38}
+/* mensagem do projeto: aparece ao carregar no logótipo e desaparece sozinha */
+#projeto{position:fixed;inset:0;display:grid;place-items:center;padding:max(24px,5vmin);background:#fff;overflow:auto;cursor:pointer;transition:opacity .7s,visibility .7s}
+#projeto:not(.ver){opacity:0;visibility:hidden}
+/* rato por cima do logótipo: o texto sobrepõe-se ao desenho, que fica esbatido por trás */
+#projeto.passa{background:rgb(255 255 255/.88);pointer-events:none;transition-duration:.35s}
+#projeto p{font-size:clamp(20px,2.2vw,30px);line-height:1.45;max-width:29em;text-wrap:pretty;outline:0}
+/* carregar na mensagem do projeto: o logótipo fica pequeno, ao centro, e as linhas estendem-se até formarem círculos à volta dele */
+#orbita{position:fixed;inset:0;background:#fff;overflow:hidden;transition:opacity .45s,visibility .45s}
+#teia{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* rato por cima: a linha e o seu círculo engrossam; no logótipo, engrossa o logótipo */
+#orbita:not(.ver){opacity:0;visibility:hidden}
+#orbita>a{position:absolute;left:50%;top:calc(50% + var(--y,0px));width:var(--l);height:calc(var(--l)*.604);margin:calc(var(--l)*-.302) 0 0 calc(var(--l)*-.5);color:#000;outline:0;transition:color .25s;z-index:1}
+
+#orbita>a svg{display:block;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:21;transition:stroke-width .25s}
+#orbita>a:is(:hover,:focus-visible) svg{stroke-width:38}
+#orbita>div>a{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)*-.5) 0 0 calc(var(--d)*-.5);container-type:size;border-radius:50%;color:#000;display:grid;place-content:start center;justify-items:center;padding-top:calc(var(--d)*.28);gap:calc(var(--d)*.035);text-align:center;text-decoration:none;outline:0;will-change:transform}
+#orbita>div>a :is(b,span){opacity:0;transition:opacity .5s,color .25s}
+#orbita>div>a.cheio :is(b,span){opacity:1}
+#orbita b{font-weight:400;font-size:14cqw;line-height:1.1}
+#orbita b.sem{font-size:10cqw;padding-top:7cqw}
+#orbita span{font-size:max(12px,5.6cqw);line-height:1.25;max-width:74cqw;text-wrap:balance}
+#orbita.pequena span:not(:last-child){display:none}
+#orbita a[href]:is(:hover,:focus-visible){z-index:2}
+#orbita a[href]:is(:hover,:focus-visible) b{color:var(--c)}
+#sobre{position:absolute;opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="home">
-  <h1 style="position:absolute;opacity:0;pointer-events:none">8a80'artes</h1>
+  <h1 id="sobre"><a href="#projeto">8a80'artes</a></h1>
   <svg id="art" viewBox="162 500 1608 1000" role="navigation" aria-label="Páginas">
     <defs><clipPath id="holes"></clipPath></defs>
     <defs id="veus"></defs>
@@ -74,30 +122,42 @@ h1,h2,p{margin:0}
     <g id="laces"></g>
   </svg>
   <p id="txt">Em construção...</p>
+  <div id="linguas" role="group"><button lang="en" title="English">EN</button><button lang="es" title="Español">ES</button><button lang="de" title="Deutsch">DE</button><button lang="fr" title="Français">FR</button><button lang="pt" title="Português">PT</button></div>
 </main>
+<div id="projeto"><p tabindex="-1"></p></div>
 <section id="page" hidden>
-  <a href="#inicio" aria-label="Voltar ao início"><svg viewBox="322 577 1288 778"></svg></a>
-  <div><h2 tabindex="-1">Em construção...</h2></div>
-  <a href="#inicio">Voltar ao início</a>
+  <!-- o nome vem da lista PALAVRAS e os textos da lista TEXTOS, mais abaixo -->
+  <h2 tabindex="-1"></h2>
+  <div id="cor"></div>
+  <a id="ir"><span></span></a>
+  <a id="volta" href="#inicio"><svg viewBox="322 577 1288 778"></svg></a>
+  <p id="sumula"></p>
+  <div id="baixo"><p id="obras"></p><nav id="acessos"></nav></div>
 </section>
+
+<!-- os círculos à volta do logótipo (preenchidos a partir das listas PAGES, PALAVRAS e TEXTOS) -->
+<section id="orbita" inert><svg id="teia" aria-hidden="true"></svg><a href="#inicio"><svg viewBox="322 577 1288 778"></svg></a><div></div></section>
 
 <script>
 {
   // AS LINHAS: endereço da página, cor da linha, cor do texto (os nomes ficam para depois)
   const PAGES=[
-    ['pagina-1','#d8291f','#fff'],  // vermelha
-    ['pagina-2','#ff8a00','#000'],  // laranja
-    ['pagina-3','#ffc800','#000'],  // amarela
-    ['pagina-4','#43a838','#000'],  // verde
-    ['pagina-5','#1c69d4','#fff'],  // azul
-    ['pagina-6','#14b8b4','#000'],  // turquesa
-    ['pagina-7','#ff8fb6','#000'],  // rosa
-    ['pagina-8','#6a3fc0','#fff']]; // violeta
+    ['vitaart','#d8291f','#fff'],  // vermelha
+    ['projetart','#ff8a00','#000'],  // laranja
+    ['kriterart','#008a36','#fff'],  // verde
+    ['coworking','#14b8b4','#000'],  // turquesa
+    ['geometriart','#ff8fb6','#000'],  // rosa
+    ['disciplinart','#ffc800','#000'],  // amarela
+    ['curriculart','#1c69d4','#fff'],  // azul
+    ['planart','#6a3fc0','#fff']]; // violeta
   // Desenho: W = espessura das linhas (igual à do logótipo), R e G = raios dos círculos pequenos e do grande
-  const W=3.7,R=127.3,G=245.4,PI=Math.PI,H=R/2,C=R*Math.sin(PI/3),$=q=>document.querySelector(q);
+  // tamanho do logótipo no ecrã: mais folga à volta; no telemóvel ocupa um pouco mais da largura
+  const MENOR=1.2,ESCALA=()=>MENOR*Math.min(innerWidth*(innerWidth<700?.62:.46),600,innerHeight*.7);  // MENOR reduz o desenho sem afinar os traços
+  const W=8/MENOR,R=127.3,G=245.4,PI=Math.PI,H=R/2,C=R*Math.sin(PI/3),$=q=>document.querySelector(q);
   const home=$('#home'),art=$('#art'),menu=$('#menu'),page=$('#page'),logo=$('#logo');
-  $('#page svg').innerHTML=logo.innerHTML;
-  menu.innerHTML=PAGES.map(([id,c],i)=>`<a href="#${id}" aria-label="Página ${i+1}" style="--c:${c}"><path/></a>`).join('');
+  logo.setAttribute('stroke-width',17/MENOR);
+  $('#volta svg').innerHTML=logo.innerHTML;
+  menu.innerHTML=PAGES.map(([id,c],i)=>`<a href="#${id}" style="--c:${c}"><path/></a>`).join('');
   const links=[...menu.children];
   $('#holes').innerHTML=[...logo.querySelectorAll('circle')].filter((_,j)=>j!==2).map(c=>c.outerHTML).join('');
 
@@ -142,7 +202,7 @@ h1,h2,p{margin:0}
   // um fio: contorno branco, cor e, dentro dos círculos, a torção da lã
   const pt=(p,c,w,e='')=>`<path d="${D(p)}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
   // FITA: linha que engrossa e afina ao longo do percurso. Em cada sítio do desenho cada cor tem a sua largura
-  const fino=Math.max(1.6,.8*1288/Math.min(innerWidth*.8,820,innerHeight*.95)),largura=(i,x,y)=>Math.max(fino,W*(.4+1.3*(.5+.33*Math.sin(x*.0125+y*.009+i*2.3)+.17*Math.sin(x*.021-y*.017+i*1.1))**1.35));
+  const fino=Math.max(2,1.2*1288/ESCALA()),largura=(i,x,y)=>Math.max(fino,W*(.4+1.3*(.5+.33*Math.sin(x*.0125+y*.009+i*2.3)+.17*Math.sin(x*.021-y*.017+i*1.1))**1.35));
   const contorno=(p,i,mais=0,vezes=1)=>{const q=[p[0]];for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],m=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/9);for(let k=1;k<=m;k++)q.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m])}
     const e=[],d=[];let ux=1,uy=0;q.forEach((c,j)=>{const a=q[Math.max(0,j-1)],b=q[Math.min(q.length-1,j+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1]);if(m>.01){ux=(b[0]-a[0])/m;uy=(b[1]-a[1])/m}
       const h=(largura(i,c[0],c[1])*vezes+mais)/2;e.push([c[0]-uy*h,c[1]+ux*h]);d.push([c[0]+uy*h,c[1]-ux*h])});
@@ -237,8 +297,8 @@ h1,h2,p{margin:0}
   let k=1,x0=0,y0=0,dots=[],linhas=[];
   function draw(){
     const w=innerWidth,hh=innerHeight;
-    k=Math.min(w*.8,820,hh*.95)/1288;
-    x0=966-w/k/2;y0=966-hh/k*.48;
+    k=ESCALA()/1288;
+    x0=966-w/k/2;y0=966-hh/k*.5;
     art.setAttribute('viewBox',`${x0} ${y0} ${w/k} ${hh/k}`);
     const all=[...ways(x0-20,y0-20,x0+w/k+20,y0+hh/k+20).map(([i,p])=>strand(p,i))];
     const over=tie(all,W,15,false);
@@ -263,16 +323,18 @@ h1,h2,p{margin:0}
       const nos=[];z.sort((a,b)=>a[0]-b[0]).forEach(([q,h])=>{const k=nos.at(-1);k&&q-k[1]<48?(k[1]=q,k[2].push(h)):nos.push([q,q,[h]])});
       return nos.map(([a,b,h],n)=>{const atraso=`style="animation-delay:${quando((a-10)/l.at(-1)).toFixed(2)}s"`;
         // por baixo: o preto fica inteiro e ganha um espaço branco dos dois lados
-        if((n+i)%2){halos+=`<g ${atraso}>${h.map(p=>pt(p,'#fff',21)).join('')}</g>`;return''}
+        if((n+i)%2){halos+=`<g ${atraso}>${h.map(p=>pt(p,'#fff',17/MENOR+8)).join('')}</g>`;return''}
         const c=macio(denso(cut(p,l,a-32,b+32)),12);return`<g ${atraso}>${fita(c.slice(4,-4),i,6.4,'#fff')+fita(c,i)}</g>`}).join('')}).join('');$('#halos').innerHTML=halos;
     linhas=full;
-    links.forEach((a,i)=>a.firstChild.setAttribute('d',contorno(full[i],i,0,1.9)));
+    links.forEach((a,i)=>a.firstChild.setAttribute('d',contorno(full[i],i,0,3.2)));
     // pontos para saber que linha está debaixo do rato ou do dedo
     dots=[...bits,...threads.flatMap((t,i)=>t.map(p=>({p,l:long(p),i})))].flatMap(s=>{const o=[];for(let j=1;j<s.p.length;j++){const d=s.l[j]-s.l[j-1],n=Math.ceil(d/10);for(let q=0;q<n;q++)o.push([s.p[j-1][0]+(s.p[j][0]-s.p[j-1][0])*q/n,s.p[j-1][1]+(s.p[j][1]-s.p[j-1][1])*q/n,s.i])}return o});
-// «Em construção...» na vertical, à direita do logótipo
-    const t=$('#txt'),f=Math.max(16,Math.min(22,w*.017)),base=(1354.6-y0)*k,room=(1354.6-1036)*k;
-    t.style.fontSize=f+'px';if(t.offsetHeight>room)t.style.fontSize=Math.max(10,f*room/t.offsetHeight)+'px';
-    t.style.left=(1658-x0)*k+'px';t.style.top=base-t.getBoundingClientRect().height+'px'; // acaba na base do «artes»
+    letreiro();
+  }
+  // «Em construção...» na horizontal, por baixo do «a» de artes
+  function letreiro(){
+    const t=$('#txt');t.style.fontSize=Math.max(15,Math.min(22,innerWidth*.017))+'px';
+    t.style.left=(320-x0)*k+'px';t.style.top=(1356-y0)*k+Math.max(10,24*k)+'px';
   }
   draw();document.fonts?.ready.then(draw);addEventListener('resize',()=>{art.classList.add('still');draw()});
 
@@ -283,15 +345,122 @@ h1,h2,p{margin:0}
     for(const p of dots){const q=(p[0]-x)**2+(p[1]-y)**2;if(q<d[p[2]])d[p[2]]=q}
     const m=Math.min(...d),far=Math.max(60,26/k);if(m>far*far)return-1;
     return on>=0&&Math.sqrt(d[on])<Math.sqrt(m)+6?on:d.indexOf(m)};
+  // dentro do logótipo (círculos e «artes») o clique mostra a mensagem do projeto; fora dele, abre a linha mais próxima
+  const zona=e=>{const x=x0+e.clientX/k,y=y0+e.clientY/k,f=6/k;return[[X[0],Q[0],R],[X[0],Q[1],R],[X[1],Q[1],R],[X[2],Q[0],R],[X[2],Q[1],R],[GX,GY,G]].some(([a,b,q])=>Math.hypot(x-a,y-b)<q+f)||(x>329-f&&x<1603+f&&y>1093-f&&y<1354+f)};
+  const projeto=$('#projeto'),SEGUNDOS=18; // tempo da mensagem no ecrã; um clique fecha-a antes
+  let relogio=0,desde=0;
+  const mostrar=()=>{projeto.classList.remove('passa');set(-1);home.inert=true;projeto.scrollTop=0;projeto.classList.add('ver');desde=performance.now();projeto.firstElementChild.focus({preventScroll:true});clearTimeout(relogio);relogio=setTimeout(esconder,SEGUNDOS*1000)};
+  const esconder=()=>{clearTimeout(espera);dentroLogo=false;if(!projeto.classList.contains('ver'))return;clearTimeout(relogio);projeto.classList.remove('ver');home.inert=!page.hidden};
+  // carregar na mensagem mostra todos os círculos; sem isso, ela desaparece sozinha
+  const verTodas=()=>{if(performance.now()-desde>500)location.hash='apps'};
+  projeto.addEventListener('click',verTodas);projeto.addEventListener('keydown',e=>{if(e.key==='Enter')verTodas()});
+  addEventListener('hashchange',esconder);addEventListener('keydown',e=>{if(e.key==='Escape')esconder()});
   const go=i=>{if(i>=0)location.hash=PAGES[i][0]};
-  home.addEventListener('pointerdown',e=>set(at(e)));
-  home.addEventListener('pointermove',e=>set(at(e)));
+  let espera=0,dentroLogo=false;
+  const passa=sim=>{clearTimeout(espera);if(projeto.classList.contains('ver')&&!projeto.classList.contains('passa'))return;
+    if(sim)espera=setTimeout(()=>projeto.classList.add('passa','ver'),120);else projeto.classList.remove('ver')};
+  home.addEventListener('pointerdown',e=>set(zona(e)?-1:at(e)));
+  home.addEventListener('pointermove',e=>{const z=zona(e);set(z?-1:at(e));if(z)home.classList.add('hit');if(e.pointerType==='mouse'&&z!==dentroLogo){dentroLogo=z;passa(z)}});
   home.addEventListener('pointercancel',()=>set(-1));
-  home.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(-1)});
-  home.addEventListener('pointerup',e=>{if(e.button===0)go(at(e))});
-  home.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.detail)go(links.indexOf(a));e.preventDefault()});
+  home.addEventListener('pointerleave',e=>{dentroLogo=false;passa(false);if(e.pointerType==='mouse')set(-1)});
+  home.addEventListener('pointerup',e=>{if(e.button===0){if(zona(e)){if(e.pointerType==='mouse')location.hash='apps';else mostrar()}else go(at(e))}});
+  home.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.detail){if(a.hash==='#projeto')mostrar();else go(links.indexOf(a))}e.preventDefault()});
+  $('#sobre a').addEventListener('focus',e=>home.classList.toggle('perto',e.target.matches(':focus-visible')));$('#sobre a').addEventListener('blur',()=>home.classList.remove('perto'));
   home.addEventListener('dragstart',e=>e.preventDefault());
   links.forEach((a,i)=>{a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){px=(1348-x0)*k;py=(842-y0)*k;set(i)}});a.addEventListener('blur',()=>{if(on===i)set(-1)})});
+
+  // PALAVRAS: as linhas com nome escrevem-no em cursivo na sua página.
+  // Número da linha: palavra e, se já existir, o endereço da aplicação
+  const PALAVRAS={
+    0:["Vita'Art",'vitart/'],
+    1:["Projet'Art",''],
+    2:["Kriteri'Art",'kriteriart/'],
+    3:['Coworking',''],
+    4:["Geometri'Art",'geometriart/'],
+    5:["Disciplin'Art",'disciplinart/'],
+    6:["Curricul'Art",'curriculart/'],
+    7:["Plan'Art",'planart/']};
+  // TEXTOS de cada língua. Para cada linha: a súmula que explica o nome
+  const TEXTOS={
+    pt:{professor:'Professor',aluno:'Aluno',obras:'Em construção...',ainda:'Ainda em construção...',inicio:'Voltar ao início',abrir:'Abrir',pagina:'Página',lingua:'Língua',
+      0:'O percurso da autora do projeto.',
+      1:'Galeria de projetos.',
+      2:'Classificar com critérios.',
+      3:'Lugar onde se cruzam pessoas e projetos.',
+      4:'Construir a geometria.',
+      5:'Apoio disciplinar específico.',
+      6:'Organizar trabalho docente.',
+      7:'Planificar cada aula.'},
+    en:{professor:'Teacher',aluno:'Student',obras:'Under construction...',ainda:'Still under construction...',inicio:'Back to start',abrir:'Open',pagina:'Page',lingua:'Language',
+      0:'The path of the project’s founder.',
+      1:'Project gallery.',
+      2:'Assessing with criteria.',
+      3:'A place where people and projects meet.',
+      4:'Constructing geometry.',
+      5:'Subject-specific support.',
+      6:'Organising teaching work.',
+      7:'Planning each lesson.'},
+    es:{professor:'Profesor',aluno:'Alumno',obras:'En construcción...',ainda:'Aún en construcción...',inicio:'Volver al inicio',abrir:'Abrir',pagina:'Página',lingua:'Idioma',
+      0:'La trayectoria de la autora del proyecto.',
+      1:'Galería de proyectos.',
+      2:'Calificar con criterios.',
+      3:'Lugar donde se cruzan personas y proyectos.',
+      4:'Construir la geometría.',
+      5:'Apoyo disciplinar específico.',
+      6:'Organizar el trabajo docente.',
+      7:'Planificar cada clase.'},
+    fr:{professor:'Professeur',aluno:'Élève',obras:'En construction...',ainda:'Encore en construction...',inicio:'Retour à l’accueil',abrir:'Ouvrir',pagina:'Page',lingua:'Langue',
+      0:'Le parcours de l’autrice du projet.',
+      1:'Galerie de projets.',
+      2:'Évaluer avec des critères.',
+      3:'Un lieu où se croisent personnes et projets.',
+      4:'Construire la géométrie.',
+      5:'Soutien spécifique par discipline.',
+      6:'Organiser le travail enseignant.',
+      7:'Préparer chaque cours.'},
+    de:{professor:'Lehrkraft',aluno:'Lernende',obras:'Im Aufbau...',ainda:'Noch im Aufbau...',inicio:'Zurück zum Anfang',abrir:'Öffnen:',pagina:'Seite',lingua:'Sprache',
+      0:'Der Werdegang der Gründerin des Projekts.',
+      1:'Projektgalerie.',
+      2:'Nach Kriterien bewerten.',
+      3:'Ein Ort, an dem sich Menschen und Projekte begegnen.',
+      4:'Geometrie konstruieren.',
+      5:'Gezielte Unterstützung im Fach.',
+      6:'Unterrichtsarbeit organisieren.',
+      7:'Jede Unterrichtsstunde planen.'}};
+  // mensagem do projeto, em cada língua
+  const PROJETO={
+    pt:"Projeto nas áreas do desenho, das artes e do artesanato, para pessoas dos 8 aos 80 anos, que procura articular apoio pedagógico específico; desenvolvimento pessoal e experimentação – workshops para crianças, jovens, adultos e famílias; formação – cursos e ações de formação nas mesmas áreas; produção – imagens, livros, objetos artísticos e artesanais, e desenvolvimento de aplicações; coworking criativo – espaço comercial partilhado.",
+    en:"A project in drawing, the arts and crafts, for people from 8 to 80, that seeks to bring together specialised learning support; personal development and experimentation – workshops for children, young people, adults and families; training – courses and training sessions in the same fields; production – images, books, art and craft objects, and app development; creative coworking – a shared commercial space.",
+    es:"Proyecto en las áreas del dibujo, las artes y la artesanía, para personas de 8 a 80 años, que busca articular apoyo pedagógico específico; desarrollo personal y experimentación – talleres para niños, jóvenes, adultos y familias; formación – cursos y acciones formativas en las mismas áreas; producción – imágenes, libros, objetos artísticos y artesanales, y desarrollo de aplicaciones; coworking creativo – espacio comercial compartido.",
+    fr:"Projet dans les domaines du dessin, des arts et de l’artisanat, pour les personnes de 8 à 80 ans, qui cherche à articuler soutien pédagogique spécifique ; développement personnel et expérimentation – ateliers pour enfants, jeunes, adultes et familles ; formation – cours et actions de formation dans les mêmes domaines ; production – images, livres, objets artistiques et artisanaux, et développement d’applications ; coworking créatif – espace commercial partagé.",
+    de:"Projekt für Zeichnen, Kunst und Kunsthandwerk, für Menschen von 8 bis 80 Jahren, das verbinden möchte: gezielte pädagogische Unterstützung; persönliche Entwicklung und Experimentieren – Workshops für Kinder, Jugendliche, Erwachsene und Familien; Weiterbildung – Kurse und Schulungen in denselben Bereichen; Produktion – Bilder, Bücher, künstlerische und handwerkliche Objekte sowie die Entwicklung von Apps; kreatives Coworking – eine gemeinsam genutzte Gewerbefläche."};
+  // língua: a última escolhida; senão, a do navegador; senão, português
+  let L=TEXTOS.pt;
+  function falar(l,guardar){L=TEXTOS[l]||TEXTOS.pt;if(!TEXTOS[l])l='pt';document.documentElement.lang={pt:'pt-PT',en:'en-GB'}[l]||l;
+    if(guardar)try{localStorage.setItem('lingua',l)}catch(e){}
+    $('#txt').textContent=L.obras;$('#volta').setAttribute('aria-label',L.inicio);$('#linguas').setAttribute('aria-label',L.lingua);
+    links.forEach((a,i)=>a.setAttribute('aria-label',PALAVRAS[i]?PALAVRAS[i][0]:L.pagina+' '+(i+1)));
+    document.querySelectorAll('#linguas button').forEach(b=>b.setAttribute('aria-pressed',b.lang===l));$('#projeto p').textContent=PROJETO[l];letreiro()}
+  {let l='';try{l=localStorage.getItem('lingua')||''}catch(e){}
+    falar(l||(navigator.languages||[]).map(x=>x.slice(0,2).toLowerCase()).find(x=>TEXTOS[x])||'pt')}
+  const linguas=$('#linguas');
+  for(const e of['pointerdown','pointermove','pointerup','click'])linguas.addEventListener(e,v=>{v.stopPropagation();set(-1);
+    if(e==='click'){const b=v.target.closest('button');if(b)falar(b.lang,true)}});
+  // acessos por baixo da súmula (número da linha: chave do texto e endereço). Por agora nenhum: cada app trata das suas escolhas na própria página principal
+  const ACESSOS={};
+  let X1=0,Y1=0,R1=0,qual=0;
+  function compor(i){
+    qual=i;
+    const w=innerWidth,h=innerHeight,[nome,url]=PALAVRAS[i]||['',''],ir=$('#ir'),n=ir.firstElementChild;
+    $('#page h2').textContent=nome||L.pagina+' '+(i+1);n.textContent=nome||L.obras;$('#sumula').textContent=L[i]||'';$('#obras').textContent=!nome?'':url?L.ainda:L.obras;
+    $('#acessos').innerHTML=(ACESSOS[i]||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${L[t]}</a>`).join('');
+    if(url){ir.href=url;ir.setAttribute('aria-label',L.abrir+' '+nome)}else for(const a of['href','target','rel','aria-label'])ir.removeAttribute(a);
+    // o círculo fica ao centro; o nome ocupa quase toda a largura dele
+    const b=$('#baixo'),alto=b.offsetHeight||1;R1=Math.max(70,Math.min(w*.39,(h-alto-70)*.36,260));X1=w/2;Y1=Math.max(R1+20,(h-alto-26)/2);
+    b.style.top=Y1+R1+26+'px';n.style.fontSize='100px';n.style.fontSize=Math.min(R1*.5,100*R1*1.62/n.offsetWidth)+'px';n.style.left=X1+'px';n.style.top=Y1+R1*.02+'px';
+    const v=$('#volta');v.style.left=X1+'px';v.style.width=Math.max(56,R1*.46)+'px';v.style.top=Y1-R1*.34-Math.max(56,R1*.46)*.604+'px';
+    const m=$('#sumula').style;m.left=X1+'px';m.top=Y1+R1*.33+'px';m.width=R1*1.36+'px';m.fontSize=Math.max(14,Math.min(23,R1*.105))+'px';
+    for(const[k,v]of[['--x',X1],['--y',Y1],['--r',R1]])ir.style.setProperty(k,v+'px')}
 
   // ABRIR E FECHAR PÁGINAS. Cada linha entra e sai por lados vizinhos, por isso fecha uma forma com a margem do ecrã.
   // t=0: a forma fechada pela linha. t=1: a linha já saiu do ecrã e a cor ocupa tudo
@@ -306,27 +475,181 @@ h1,h2,p{margin:0}
         if(de==='e'){const y=para==='b'?h+M:-M;ini=[[-M,A[1]]];fim=[[B[0],y],[-M,y]]}                                  // da esquerda: afasta-se do canto
         else{ini=[[A[0],-M]];fim=[[w+M,B[1]],[w+M,-M]]}}                                                              // de cima para a direita: desce para a esquerda
       return`path('M${[...ini,...q.map(m),...fim].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z')`}};
-  const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+  const calmo=matchMedia('(prefers-reduced-motion:reduce)'),suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2;
   let anim=0,last=-1;
-  // encher: a forma ganha cor; mover: a linha desloca-se até a cor cobrir o ecrã. Ao fechar, faz o contrário
+  // encher: a forma ganha cor; mover: a linha desloca-se até a cor cobrir o ecrã; recolher: a cor encolhe até ao círculo. Ao fechar, faz o contrário
+  const ENCHER=500,MOVER=1000,PAUSA=180,RECOLHER=2000,TUDO=ENCHER+MOVER+PAUSA+RECOLHER;
+  // a forma circular é orgânica desde o início: contorno irregular, com um desenho próprio para cada cor, que ondula enquanto recolhe.
+  // R: raio; m: movimento que ainda falta (1 a 0); v=0: forma cheia; v=1: só a linha, com espessura variável como num traço à mão
+  function formaCircular(R,m,v){const N=180,a=qual*1.7+.6,b=qual*2.3+1.1,fora=[],dentro=[],e=suave(v),k=1+m*1.6,g1=a+m*2.6,g2=b-m*3.4;
+    for(let j=0;j<N;j++){const g=2*PI*j/N,q=R*(1+k*(.024*Math.sin(2*g+g1)+.016*Math.sin(3*g+g2)+.007*Math.sin(5*g+a*2+m*4)));fora.push([X1+q*Math.cos(g),Y1+q*Math.sin(g)]);
+      if(v>0){const w=Math.max(1.6,R*(.021+.013*Math.sin(g+b)+.008*Math.sin(3*g+a))),z=Math.min(q,Math.max(0,q-w)*e*(1+(1-e)*(.1*Math.sin(3*g+a)+.06*Math.sin(4*g+b))));dentro.push([X1+z*Math.cos(g),Y1+z*Math.sin(g)])}}
+    const p=l=>l.length?'M'+l.map(c=>c[0].toFixed(2)+' '+c[1].toFixed(2)).join('L')+'Z':'';return`path(evenodd,'${p(fora)}${p(dentro)}')`}
+  function quadro(s,f){const ir=$('#cor'),cheia=s>=ENCHER+MOVER;page.classList.toggle('branca',cheia);
+    ir.style.opacity=Math.min(1,s/ENCHER);
+    const v=Math.min(1,Math.max(0,(s-ENCHER-MOVER-PAUSA)/RECOLHER));
+    if(!cheia)ir.style.clipPath=f(suave(Math.max(0,(s-ENCHER)/MOVER)));
+    // recolhe e esvazia-se ao mesmo tempo
+    else{const u=suave(v),longe=Math.hypot(Math.max(X1,innerWidth-X1),Math.max(Y1,innerHeight-Y1))*1.16+4;ir.style.clipPath=formaCircular(longe+(R1-longe)*u,1-u,v)}
+    for(const c of['nome','oca'])page.classList.toggle(c,v>.7)}
+  const pronta=()=>{cancelAnimationFrame(anim);quadro(TUDO);page.classList.add('pronto')};
   function mover(i,abrir,fim){
     cancelAnimationFrame(anim);if(calmo.matches)return fim();
-    const f=forma(i),ENCHER=500,MOVER=1000,t0=performance.now();page.classList.add('move');set(i);
-    const passo=agora=>{let t=Math.min(1,(agora-t0)/(ENCHER+MOVER));const s=(abrir?t:1-t)*(ENCHER+MOVER),
-        e=Math.min(1,s/ENCHER),u=Math.max(0,(s-ENCHER)/MOVER),m=u<.5?4*u**3:1-(2-2*u)**3/2;
-      page.style.opacity=e;page.style.clipPath=f(m);
-      if(t<1)anim=requestAnimationFrame(passo);else fim()};
-    passo(t0)}
-  const limpar=()=>{page.style.opacity='';page.style.clipPath='';page.classList.remove('move')};
-  function route(first){
+    const f=forma(i),t0=performance.now(),dura=abrir?TUDO:TUDO*.66;if(abrir)set(i);page.classList.remove('pronto');
+    const passo=a=>{const t=Math.min(1,Math.max(0,a-t0)/dura);quadro((abrir?t:1-t)*TUDO,f);if(t<1)anim=requestAnimationFrame(passo);else fim()};passo(t0)}
+  function route(primeira){
     const i=PAGES.findIndex(p=>p[0]===location.hash.slice(1));
-    if(i<0){if(last<0)return;const v=last;last=-1;
-      mover(v,false,()=>{page.hidden=true;limpar();home.inert=false;set(-1);links[v].focus({preventScroll:true})});return}
-    const[,c,t]=PAGES[i];last=i;home.inert=true;page.hidden=false;page.style.setProperty('--c',c);page.style.setProperty('--t',t);
-    if(first)return;
-    mover(i,true,()=>{limpar();$('#page h2').focus()});
-  }
-  addEventListener('hashchange',()=>route());route(true);
+    if(i<0){if(last<0)return;const v=last;last=-1;set(v);mover(v,false,()=>{page.hidden=true;page.className='';home.inert=false;set(-1);links[v].focus({preventScroll:true})});return}
+    const[,c,t]=PAGES[i];last=i;home.inert=true;page.className='';page.hidden=false;page.style.setProperty('--c',c);page.style.setProperty('--t',t);page.style.setProperty('--i',t==='#000'?'#fff':'#000');compor(i);
+    if(primeira){pronta();document.fonts?.ready.then(()=>{if(last===i){compor(i);pronta()}});return}
+    mover(i,true,()=>{pronta();$('#page h2').focus({preventScroll:true})})}
+  // um clique durante a animação mostra logo a página completa
+  page.addEventListener('click',e=>{if(last>=0&&!page.classList.contains('pronto')){e.preventDefault();pronta()}},true);
+  addEventListener('resize',()=>{if(last>=0&&!page.hidden){compor(last);pronta()}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&last>=0)location.hash='inicio'});
+  // A RODA: todos os círculos à volta do logótipo, no endereço #apps
+  const orbita=$('#orbita'),centro=$('#orbita>a'),teia=$('#teia'),anel=orbita.lastElementChild;centro.firstElementChild.innerHTML=logo.innerHTML;
+  let fio0=0,inicio=0,logoDe=[0,0,1];
+  // o logótipo fica em baixo, ao centro, e as áreas em grelha por cima dele: 4 × 2 no computador, 2 × 4 no telemóvel.
+  // ORDENS: que linha fica em cada lugar, fila a fila, pela ordem que menos cruza as linhas
+  const ORDENS={largo:[0,2,4,6,3,1,5,7],estreito:[4,6,0,2,1,5,3,7]};let lugares=[],baixo=0,custoTotal=0,canais={xs:[],ys:[]};
+  function medir(){
+    const w=innerWidth,h=innerHeight,estreito=w<700,lg=estreito?92:Math.min(280,w*.24,h*.31),chao=estreito?44:36,cols=estreito?2:4,filas=8/cols;baixo=h/2-lg*.302-chao;
+    // o maior diâmetro que deixa corredores para as linhas entre colunas, entre filas e por cima do logótipo
+    const cimo=-h/2+8,fundo=baixo-lg*.302-(estreito?26:Math.max(40,h*.062)),alto=fundo-cimo;let d=Math.min(300,w*.42);
+    for(;d>60;d-=1)if(filas*d*1.05+(filas-1)*(estreito?14:Math.max(30,d*.17))<=alto&&(estreito?w-12-2.1*d>=lg+50:w-12-cols*1.05*d>=(cols-1)*62))break;
+    const D2=d*1.05,passoX=estreito?w-12-D2:Math.min((w-12-D2)/(cols-1),D2+Math.max(90,w*.09)),passoY=(alto-D2)/(filas-1),ordem=ORDENS[estreito?'estreito':'largo'];
+    lugares=PAGES.map((_,i)=>{const q=ordem.indexOf(i);return[(q%cols-(cols-1)/2)*passoX,cimo+D2/2+Math.floor(q/cols)*passoY]});
+    // corredores livres: entre colunas, entre filas e por cima do logótipo
+    const faixas=(m,meia)=>meia>3?[-.75,-.45,-.15,.15,.45,.75].map(f=>m+f*meia):[m],topoLogo=baixo-lg*.302-5,fimGrelha=cimo+(filas-1)*passoY+D2;
+    canais={xs:Array.from({length:cols-1},(_,c)=>faixas((c+.5-(cols-1)/2)*passoX,(passoX-D2)/2-5)).flat(),
+      ys:[...Array.from({length:filas-1},(_,f)=>faixas(cimo+D2+f*passoY+(passoY-D2)/2,(passoY-D2)/2-5)).flat(),...faixas((fimGrelha+topoLogo)/2,(topoLogo-fimGrelha)/2-4)]};
+    orbita.style.setProperty('--y',baixo+'px');
+    orbita.style.setProperty('--d',d+'px');orbita.style.setProperty('--l',lg+'px');orbita.classList.toggle('pequena',d<165);
+    logoDe=[(966-x0)*k-w/2,(966-y0)*k-h/2-baixo,1288*k/lg];tecer(w,h,d,lg)}
+  // A TEIA: cada linha da página inicial encolhe com o logótipo, estende uma ponta até ao seu lugar e continua, dando a volta, na linha circular
+  const FINA=.55,DENTRO=1.6; // espessura das linhas, em píxeis: nas ligações e dentro do logótipo
+  let teias=[];
+  const reparte=(p,n)=>{const c=long(p),T=c.at(-1);let m=0;return Array.from({length:n},(_,j)=>{const z=T*j/(n-1);while(m<c.length-2&&c[m+1]<z)m++;const f=(z-c[m])/(c[m+1]-c[m]||1);return[p[m][0]+(p[m+1][0]-p[m][0])*f,p[m][1]+(p[m+1][1]-p[m][1])*f]})};
+  function tecer(w,h,d,lg){
+    const aros=[[X[0],Q[0],R],[X[0],Q[1],R],[X[1],Q[1],R],[X[2],Q[0],R],[X[2],Q[1],R],[GX,GY,G]],dentro=c=>aros.some(([x,y,q])=>Math.hypot(c[0]-x,c[1]-y)<=q+1),z=lg/1288,n=PAGES.length,
+      casa=([x,y])=>[(x-x0)*k-w/2,(y-y0)*k-h/2],mini=([x,y])=>[(x-966)*z,(y-966)*z+baixo];
+    teia.setAttribute('viewBox',`${-w/2} ${-h/2} ${w} ${h}`);
+    const raio=d*.485,NF=130,estreito=w<700,folga=estreito?4:9,mx=lg*.5+(estreito?2:5),my=lg*.302+(estreito?2:5);
+    // CAMINHOS: cada ponta segue a direito, no mesmo trajeto da página inicial, e só depois vira em ângulo reto, com o canto arredondado, para o seu círculo
+    const linha=PAGES.map((_,i)=>{const K=lugares[i],qa=i*1.7+.6,qb=i*2.3+1.1,L0=linhas[i].filter(Boolean),l=reparte(L0,Math.round(long(L0).at(-1)/7)),
+      fora1=(j,p)=>{let z=0;for(;l[j+p]&&l[j+7*p];j+=p){z+=Math.hypot(l[j+p][0]-l[j][0],l[j+p][1]-l[j][1]);const h=q=>Math.atan2(l[q+p][1]-l[q][1],l[q+p][0]-l[q][0]),v=Math.abs(h(j)-h(j+5*p));if(z>=70&&Math.min(v,2*PI-v)<.04)break}return j},
+      a=fora1(l.findIndex(dentro),-1),b=fora1(l.findLastIndex(dentro),1),m=l.slice(a,b+1).map(mini),
+      // contorno orgânico do círculo, o mesmo da subpágina
+      borda=(g,f)=>{const q=raio*(1+.024*Math.sin(2*g+qa)+.016*Math.sin(3*g+qb)+.007*Math.sin(5*g+qa*2)),e=.55+raio*.028*Math.max(0,.5+.32*Math.sin(g+qb)+.18*Math.sin(3*g+qa))**2.2;return[K[0]+(q-f*e)*Math.cos(g),K[1]+(q-f*e)*Math.sin(g),e]},
+      ponta=(S,P)=>{const x=S[0]-P[0],y=S[1]-P[1];return{S,v:Math.abs(x)>Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)],melhor:null}};
+      return{i,K,l,a,b,m,borda,pontas:[ponta(m.at(-1),m.at(-3)),ponta(m[0],m[2])]}});
+    const toca=(A,B,C,q)=>Math.hypot(Math.max(Math.min(A[0],B[0])-C[0],0,C[0]-Math.max(A[0],B[0])),Math.max(Math.min(A[1],B[1])-C[1],0,C[1]-Math.max(A[1],B[1])))<q,
+      escolhe=(t,p)=>{const{K,i,borda}=t,{S,v}=p,cand=[],F=[-.72,-.45,-.15,.15,.45,.72],vert=v[0]===0,longeS=[...(estreito?[4,8,12,21]:[]),16,26,38,52,70,95,125,160,200,250,310,380,460,540];let bom=null;
+        cand.push([[S],v]);
+        if(vert){for(const f of F){const y=K[1]+raio*f;if((y-S[1])*v[1]>16)cand.push([[S,[S[0],y]],[Math.sign(K[0]-S[0]),0]])}
+          for(const y of[...longeS.map(z=>S[1]+v[1]*z),...canais.ys.filter(y=>(y-S[1])*v[1]>3)])for(const f of F){const x=K[0]+raio*f;if(Math.abs(x-S[0])>10)cand.push([[S,[S[0],y],[x,y]],[0,Math.sign(K[1]-y)]])}}
+        else{for(const f of F){const x=K[0]+raio*f;if((x-S[0])*v[0]>(estreito?4:16))cand.push([[S,[x,S[1]]],[0,Math.sign(K[1]-S[1])]])}
+          for(const x of[...longeS.map(z=>S[0]+v[0]*z),...canais.xs.filter(x=>(x-S[0])*v[0]>3)])for(const f of F){const y=K[1]+raio*f;if(Math.abs(y-S[1])>10)cand.push([[S,[x,S[1]],[x,y]],[Math.sign(K[0]-x),0]])}}
+        const outras=linha.flatMap(o=>o.pontas).filter(o=>o!==p&&o.melhor);
+        const avalia=()=>{for(const[V,dir]of cand){const A=V.at(-1);
+          // onde o último troço encontra o círculo
+          const lado=dir[0]===0?A[0]-K[0]:A[1]-K[1];if(Math.abs(lado)>raio*.86)continue;
+          const fundo=Math.sqrt(raio*raio-lado*lado),E=dir[0]===0?[A[0],K[1]-dir[1]*fundo]:[K[0]-dir[0]*fundo,A[1]],anda=(E[0]-A[0])*dir[0]+(E[1]-A[1])*dir[1];if(anda<14)continue;
+          const T=[...V,E];let custo=long(T).at(-1)/w*1.1+(T.length-2)*.22+Math.abs(lado)/raio*.12;if(bom&&custo>=bom.custo)continue;
+          for(let q=1;q<T.length&&!(bom&&custo>=bom.custo);q++){const P=T[q-1],Q=T[q],h2=P[1]===Q[1];
+            lugares.forEach((c,o)=>{if(o!==i&&toca(P,Q,c,raio*1.05+(estreito?2:7)))custo+=4;else if(o===i&&q<T.length-1&&toca(P,Q,c,raio*1.04))custo+=4});
+            if(q>1&&Math.max(P[0],Q[0])>-mx&&Math.min(P[0],Q[0])<mx&&Math.max(P[1],Q[1])>baixo-my&&Math.min(P[1],Q[1])<baixo+my)custo+=3;
+            if(Math.abs(Q[0])>w/2-6||Math.abs(Q[1])>h/2-6)custo+=4;
+            for(const o of outras)for(let k2=1;k2<o.melhor.T.length;k2++){const a2=o.melhor.T[k2-1],b2=o.melhor.T[k2],h3=a2[1]===b2[1],c=h2?1:0,s2=h2?0:1;
+              const junto=Math.min(Math.max(P[s2],Q[s2]),Math.max(a2[s2],b2[s2]))-Math.max(Math.min(P[s2],Q[s2]),Math.min(a2[s2],b2[s2]));
+              if(h2===h3){if(q+k2>2&&Math.abs(P[c]-a2[c])<folga&&junto>4)custo+=.5}
+              else{const vx=h2?a2[0]:P[0],hy=h2?P[1]:a2[1],hx=h2?[P[0],Q[0]]:[a2[0],b2[0]],vy=h2?[a2[1],b2[1]]:[P[1],Q[1]];if(vx>Math.min(...hx)&&vx<Math.max(...hx)&&hy>Math.min(...vy)&&hy<Math.max(...vy))custo+=.13}}}
+          if(bom&&custo>=bom.custo)continue;
+          for(const o of t.pontas)if(o!==p&&o.melhor&&Math.hypot(o.melhor.E[0]-E[0],o.melhor.E[1]-E[1])<raio*.6)custo+=.6;
+          if(!bom||custo<bom.custo)bom={custo,T,E,dir}}};avalia();
+        // se assim passar por cima de outro círculo, vai pelos corredores, com mais uma curva
+        if(!bom||bom.custo>2.2){cand.length=0;
+          if(vert){for(const y of canais.ys)if((y-S[1])*v[1]>3)for(const x of canais.xs)if(Math.abs(x-S[0])>8)for(const f of F)if(Math.abs(K[1]+raio*f-y)>10)cand.push([[S,[S[0],y],[x,y],[x,K[1]+raio*f]],[Math.sign(K[0]-x),0]])}
+          else for(const x of[...longeS.map(z=>S[0]+v[0]*z),...canais.xs])if((x-S[0])*v[0]>3)for(const y of canais.ys)if(Math.abs(y-S[1])>8)for(const f of F)if(Math.abs(K[0]+raio*f-x)>10)cand.push([[S,[x,S[1]],[x,y],[K[0]+raio*f,y]],[0,Math.sign(K[1]-y)]]);
+          avalia()}
+        p.melhor=bom||{custo:9,T:[S,K],E:K,dir:v}};
+    for(let volta=0;volta<4;volta++)for(const t of linha)for(const p of t.pontas)escolhe(t,p);
+    custoTotal=linha.reduce((z,t)=>z+t.pontas[0].melhor.custo+t.pontas[1].melhor.custo,0);
+    teias=linha.map(t=>{const{i,K,l,a,b,m,borda}=t;
+      // do trajeto em ângulos retos ao fio: cantos redondos e, no fim, entra no círculo de lado, sem fazer esquina
+      const traça=p=>{const{T,E,dir}=p.melhor,g0=Math.atan2(E[1]-K[1],E[0]-K[0]),lado=dir[0]*-Math.sin(g0)+dir[1]*Math.cos(g0),sg=Math.abs(lado)>.12?Math.sign(lado):(p===t.pontas[0]?1:-1),z=Math.min(raio*.42,34),g=g0+sg*z/raio,F=borda(g,.5),
+          pts=[T[0]];for(let q=1;q<T.length-1;q++){const P=T[q-1],Q=T[q],N=T[q+1],d1=Math.hypot(Q[0]-P[0],Q[1]-P[1]),d2=Math.hypot(N[0]-Q[0],N[1]-Q[1]),c=Math.min(estreito?12:24,d1*(q>1?.48:.9),d2*(q<T.length-2?.48:.6)),A=[Q[0]+(P[0]-Q[0])*c/d1,Q[1]+(P[1]-Q[1])*c/d1],B=[Q[0]+(N[0]-Q[0])*c/d2,Q[1]+(N[1]-Q[1])*c/d2];
+            for(let u=0;u<=1.001;u+=.1)pts.push([0,1].map(k2=>(1-u)**2*A[k2]+2*u*(1-u)*Q[k2]+u*u*B[k2]))}
+        const An=pts.at(-1),dA=Math.max(0,(E[0]-An[0])*dir[0]+(E[1]-An[1])*dir[1]),r2=Math.min(z,dA*.9),A=[E[0]-dir[0]*r2,E[1]-dir[1]*r2],tg=[-Math.sin(g)*sg,Math.cos(g)*sg],c1=[A[0]+dir[0]*r2*.75,A[1]+dir[1]*r2*.75],c2=[F[0]-tg[0]*z*.55,F[1]-tg[1]*z*.55];
+        for(let u=0;u<=1.001;u+=.08){const o=1-u;pts.push([0,1].map(k2=>o**3*A[k2]+3*o*o*u*c1[k2]+3*o*u*u*c2[k2]+u**3*F[k2]))}
+        const d1=Math.hypot(T[1][0]-T[0][0],T[1][1]-T[0][1]);return{fio:reparte(pts,NF),g,sg,fim:F[2],v:p.v,reta:Math.max(4,d1-(T.length>2?26:30)),comp:long(pts).at(-1)}},P1=traça(t.pontas[0]),P2=traça(t.pontas[1]),fora=[],dentroA=[];
+      for(let j=0;j<=180;j++){const g=P1.g+P1.sg*2*PI*j/180;fora.push(borda(g,0).slice(0,2));dentroA.push(borda(g,1).slice(0,2))}
+      const M=l.slice(a,b+1),entra=a>0?reparte(l.slice(0,a+1),NF).map(casa):P2.fio.map(()=>casa(l[a])),sai=b<l.length-1?reparte(l.slice(b),NF).map(casa):P1.fio.map(()=>casa(l[b])),
+        // espessura bem diferente ao longo da linha: de um fio a um traço cheio; nas pontas, acerta com o logótipo e com o círculo
+        larg=(P,j,o)=>{const u=j/(NF-1),z=u*P.comp,n=Math.max(0,.5+.33*Math.sin(z*.0125+i*2.1+o)+.19*Math.sin(z*.029+i*3.7+o*2)),v=FINA+2.5*n**2.4,liga=(d,k2)=>{const y=Math.max(0,1-d/k2);return y*y*(3-2*y)},f=liga(P.comp-z,70),q=liga(z,40)*(1-f);return v*(1-f-q)+P.fim*f+DENTRO*q};
+      return{i,casaM:M.map(casa),m,gM:M.map(c=>largura(i,c[0],c[1])*k),P1,P2,g1b:P1.fio.map((_,j)=>larg(P1,j,0)),g2b:P2.fio.map((_,j)=>larg(P2,j,1.9)),larguraEm:(x,y)=>largura(i,(x+w/2)/k+x0,(y+h/2)/k+y0)*k,K,qa:i*1.7+.6,qb:i*2.3+1.1,g1a:P1.g,g2a:P2.g,h:0,alvo:0,de:[...entra,...M.map(casa),...sai],para:[...[...P2.fio].reverse(),...m,...P1.fio],fora,dentro:dentroA,
+        g0:[...entra.map(()=>largura(i,...l[a])*k),...M.map(c=>largura(i,c[0],c[1])*k),...sai.map(()=>largura(i,...l[b])*k)],g1:[...P2.fio.map((_,j)=>larg(P2,j,1.9)).reverse(),...m.map(()=>DENTRO),...P1.fio.map((_,j)=>larg(P1,j,0))]}});
+    teia.innerHTML=PAGES.map(([,c])=>`<g fill="${c}"><path/><path/><path/></g>`).join('')}
+  // fita de largura variável
+  const fitinha=(p,g)=>{const u=[],v=[];p.forEach((c,j)=>{const a=p[Math.max(0,j-1)],b=p[Math.min(p.length-1,j+1)],x=b[0]-a[0],y=b[1]-a[1],n=Math.hypot(x,y);if(n<.01)return;const q=g[j]/2/n;u.push([c[0]-y*q,c[1]+x*q]);v.push([c[0]+y*q,c[1]-x*q])});return u.length?D([...u,...v.reverse()])+'Z':''};
+  // A PASSAGEM, em função do tempo (ms), para a frente e para trás:
+  // 1. o logótipo encolhe e desce; as linhas ficam presas às margens, sempre a direito
+  // 2. cada linha larga a margem e, sem sair do seu trajeto, vira para o círculo e dá a volta
+  const ENCOLHE=1150,LARGA=950,ENTRE=38,CORRE=1550,PASSAGEM=LARGA+7*ENTRE+CORRE;
+  const parcial=(p,f)=>{if(f>=1)return[...p];const z=f*(p.length-1),n=Math.floor(z),o=z-n,a=p[n],b=p[n+1];return[...p.slice(0,n+1),typeof a==='number'?a+(b-a)*o:[a[0]+(b[0]-a[0])*o,a[1]+(b[1]-a[1])*o]]};
+  function tece(tempo){
+    const e=suave(Math.min(1,tempo/ENCOLHE)),w=innerWidth/2+14,h=innerHeight/2+14;
+    teias.forEach((t,i)=>{
+      const u=Math.min(1,Math.max(0,(tempo-LARGA-t.i*ENTRE)/CORRE)),chave=e+'|'+u;if(t.chave===chave)return;t.chave=chave;
+      const s=(u<.5?2*u*u:1-2*(1-u)**2)*(t.P1.comp+2*PI*(t.raio||(t.raio=Math.hypot(t.fora[0][0]-t.K[0],t.fora[0][1]-t.K[1])))),f=Math.min(1,s/t.P1.comp),q=Math.max(0,s-t.P1.comp)/(2*PI*t.raio),[a,b,c]=teia.children[i].children;
+      const M=e<1?t.m.map((p,j)=>[t.casaM[j][0]+(p[0]-t.casaM[j][0])*e,t.casaM[j][1]+(p[1]-t.casaM[j][1])*e]):t.m,gM=e<1?t.gM.map(g=>g+(DENTRO-g)*e):t.gm||(t.gm=t.gM.map(()=>DENTRO));
+      // o troço a direito, do logótipo à margem; encurta-se até ao ponto onde a linha vira
+      const raio=(S,P,larga)=>{const v=P.v,ate=v[0]?w-S[0]*v[0]:h-S[1]*v[1],n=e<1||larga<1?ate+(Math.min(ate,P.reta)-ate)*larga:0,p=[],g=[];if(n<=0)return[p,g];
+        for(let z=0;z<=24;z++){const d=n*z/24,x=S[0]+v[0]*d,y=S[1]+v[1]*d;p.push([x,y]);g.push(FINA+(t.larguraEm(x,y)-FINA)*(1-e))}return[p,g]};
+      const solta=Math.min(1,u*2.6),larga=1-(1-solta)**2,[r1,l1]=raio(M.at(-1),t.P1,larga),[r2,l2]=raio(M[0],t.P2,larga);
+      if(e<1||u===0){a.setAttribute('d',fitinha([...r2.reverse(),...M,...r1],[...l2.reverse(),...gM,...l1]));c.setAttribute('d','')}
+      else{const f1=Math.max(f,t.P1.reta/t.P1.comp),f2=Math.max(f,t.P2.reta/t.P2.comp);
+        a.setAttribute('d',u===1?fitinha(t.para,t.g1):fitinha([...parcial(t.P2.fio,f2).reverse(),...M,...parcial(t.P1.fio,f1)],[...parcial(t.g2b,f2).reverse(),...gM,...parcial(t.g1b,f1)]));
+        c.setAttribute('d',larga<1?fitinha(r1,l1)+fitinha(r2,l2):'')}
+      t.q=u===1?1:q;const m=Math.round(180*Math.min(1,q));b.setAttribute('d',m?D([...t.fora.slice(0,m+1),...t.dentro.slice(0,m+1).reverse()])+'Z':'')})}
+  let sentido=1,corrido=0,aoFim=null; // sentido: 1 a abrir, -1 a voltar à página inicial
+  function dispor(agora){
+    const dt=Math.min(50,Math.max(0,agora-inicio));inicio=agora;corrido=calmo.matches?(sentido>0?PASSAGEM:0):Math.max(0,Math.min(PASSAGEM,corrido+dt*(sentido>0?1:-1.7)));
+    // o logótipo parte do tamanho, do lugar e do traço que tem na página inicial
+    const e=suave(Math.min(1,corrido/ENCOLHE)),z=logoDe[2],[de,para]=[17/MENOR,21];centro.style.transform=e<1?`translate(${logoDe[0]*(1-e)}px,${logoDe[1]*(1-e)}px) scale(${z+(1-z)*e})`:'';
+    centro.firstElementChild.style.cssText=e<1?`transition:none;stroke-width:${de+(para-de)*e}`:'';
+    tece(corrido);
+    [...anel.children].forEach((a,j)=>{const[x,y]=lugares[j];a.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;a.classList.toggle('cheio',(teias[j].q||0)>.62)});
+    if(sentido>0?corrido<PASSAGEM:corrido>0)fio0=requestAnimationFrame(dispor);else{fio0=0;aoFim?.();aoFim=null}}
+  // DESTAQUE: ao passar o rato, a linha engrossa de forma irregular, como um traço com mais e menos pressão; h: de 0 a 1
+  const pressaoEm=(t,g)=>1+4*(.5+.3*Math.sin(2*g+t.qa*2)+.2*Math.sin(3*g+t.qb))**1.25;
+  function engrossa(i){const t=teias[i],[a,b]=teia.children[i].children,h=t.h;
+    if(!t.mais){const c=long(t.para),T=c.at(-1),m1=pressaoEm(t,t.g1a),m2=pressaoEm(t,t.g2a),liga=z=>{const u=Math.max(0,1-z/60);return u*u*(3-2*u)};
+      t.mais=c.map(z=>{const n=.5+.32*Math.sin(z*.017+t.qa*3)+.18*Math.sin(z*.039+t.qb*2),v=.8+4.2*Math.max(0,n)**1.35,f=liga(z),q=liga(T-z);return v*(1-f-q)+m2*f+m1*q});
+      t.maisB=t.fora.map(c=>pressaoEm(t,Math.atan2(c[1]-t.K[1],c[0]-t.K[0])))}
+    a.setAttribute('d',fitinha(t.para,t.g1.map((g,j)=>g+t.mais[j]*h)));
+    const abre=(p,s2)=>p.map((c,j)=>{const x=c[0]-t.K[0],y=c[1]-t.K[1],n=Math.hypot(x,y),z=s2*t.maisB[j]*h/2/n;return[c[0]+x*z,c[1]+y*z]});
+    b.setAttribute('d',D([...abre(t.fora,1),...abre(t.dentro,-1).reverse()])+'Z')}
+  let tD=0,antesD=0;
+  const pulsa=agora=>{const dt=Math.min(50,agora-antesD)/230;antesD=agora;let mexe=false;teias.forEach((t,i)=>{if(t.h===t.alvo)return;if(t.q!==1){mexe=true;return}t.h=calmo.matches?t.alvo:t.alvo>t.h?Math.min(1,t.h+dt):Math.max(0,t.h-dt);engrossa(i);if(t.h!==t.alvo)mexe=true});tD=mexe?requestAnimationFrame(pulsa):0};
+  const destaca=i=>{teias.forEach((t,j)=>t.alvo=j===i?1:0);if(!tD){antesD=performance.now();tD=requestAnimationFrame(pulsa)}};
+  const grossa=e=>{const a=e.target.closest?.('#orbita>div>a'),g=e.target.closest?.('#teia g');destaca(e.type==='focusout'?-1:a?[...anel.children].indexOf(a):g?[...teia.children].indexOf(g):-1)};
+  for(const t of['pointerover','focusin','focusout'])orbita.addEventListener(t,grossa);orbita.addEventListener('pointerleave',()=>destaca(-1));
+  // os caminhos calculam-se com antecedência, quando a página está parada, para a abertura não esperar
+  let medida='';const preparar=()=>{const m=innerWidth+'x'+innerHeight;if(m!==medida){medida=m;medir()}else teias.forEach(t=>{t.chave=t.q=null;t.h=t.alvo=0})};
+  let tP=0;const cedo=()=>{clearTimeout(tP);tP=setTimeout(preparar,600)};cedo();addEventListener('resize',cedo);
+  function todas(){
+    const ver=location.hash==='#apps',aberta=orbita.classList.contains('ver')&&sentido>0;if(ver===aberta)return;
+    if(ver){centro.setAttribute('aria-label',L.inicio);
+      anel.innerHTML=PAGES.map(([,c],i)=>{const[n,u]=PALAVRAS[i]||['',''];
+        return`<a ${ACESSOS[i]?`href="#${PAGES[i][0]}"`:u?`href="${u}#circulo"`:''} style="--c:${c}">${n?`<b>${n}</b><span>${L[i]}</span><span>${u?L.ainda:L.obras}</span>`:`<b class="sem">${L.obras}</b>`}</a>`}).join('');
+      if(!orbita.classList.contains('ver'))corrido=0;preparar();home.inert=true;orbita.inert=false;centro.focus({preventScroll:true});aoFim=null;sentido=1}
+    else{orbita.inert=true;teias.forEach(t=>t.h=t.alvo=0);sentido=-1;aoFim=()=>{orbita.classList.remove('ver');home.inert=last>=0}}
+    inicio=performance.now();cancelAnimationFrame(fio0);if(ver)orbita.classList.add('ver');dispor(inicio)}
+  addEventListener('resize',()=>{if(orbita.classList.contains('ver')){medida='';preparar();cancelAnimationFrame(fio0);corrido=PASSAGEM;inicio=performance.now();if(sentido>0)dispor(inicio);else{sentido=1;dispor(inicio);sentido=-1;orbita.classList.remove('ver');home.inert=last>=0}}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#apps')location.hash='inicio'});
+  addEventListener('hashchange',()=>{route();todas()});route(true);todas();
 }
 </script>
 </body>

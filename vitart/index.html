@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8a80'artes · Vita'Art</title>
+<meta name="description" content="O percurso da autora do projeto. Ainda em construção.">
+<meta property="og:title" content="8a80'artes · Vita'Art">
+<meta property="og:description" content="O percurso da autora do projeto. Ainda em construção.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='2.5'%3E%3Ccircle cx='16' cy='9.5' r='6.5'/%3E%3Ccircle cx='16' cy='22.5' r='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* linguagem do 8a80'artes: fundo branco, preto e um só fio, o vermelho da linha Vita'Art */
+:root{color-scheme:light;--fio:#d8291f;--ink:#000;--muted:#55585c;--line:#dcdcdc;--side:93px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;transition:color .25s}
+button:disabled{opacity:.4;cursor:default}
+a{color:inherit}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+.dim{color:var(--muted)}
+#ini{position:absolute;z-index:6;left:12px;top:20px;color:#000;transition:color .25s}#ini:is(:hover,:focus-visible){color:var(--fio)}
+#ini svg{display:block;width:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:26}
+h1{position:absolute;z-index:3;left:93px;top:38px;transform:translateY(-50%);font-size:38px;line-height:1;white-space:nowrap}
+/* versão e autoria: uma linha por baixo do nome, ao passar o rato */
+#a80cred{display:none;position:absolute;left:207px;top:19px;padding:20px 0 2px 12px;z-index:211;font:400 11px/16px Jost,"Century Gothic",Futura,system-ui,sans-serif!important;color:#000;white-space:nowrap}
+#a80cred a{color:inherit;font-size:inherit!important}
+@media (hover:hover){h1:hover+#a80cred,#a80cred:is(:hover,:focus-within){display:block}}
+@media(max-width:820px){#a80cred{left:116px;top:8px}}
+h1 button{all:unset;cursor:pointer;transition:color .25s}
+#tabs{position:absolute;left:96px;top:87px;display:flex;flex-wrap:wrap;gap:14px 30px;z-index:3}
+/* ícones: o nome aparece ao passar o rato ou o dedo (#dica) */
+#tabs button{position:relative;display:grid;place-items:center;width:20px;min-width:0;height:30px;margin:0;padding:0;border:0;background:none;color:#000;letter-spacing:0}
+#tabs button .ica{display:block;width:20px;height:20px;overflow:visible}
+#tabs button .nm,#lado .ib .nm{position:absolute;margin:0;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%);font-size:12px;line-height:14px;font-weight:400;white-space:nowrap;opacity:0;pointer-events:none}
+#lado .ib .nm{bottom:calc(100% - 4px);font-size:10px;line-height:13px}
+#tabs button:is(:hover,:focus-visible,[aria-selected=true]){color:#d8291f}
+@media (hover:none),(max-width:820px){#tabs button{width:36px!important;height:40px!important}#tabs button .ica{width:24px!important;height:24px!important}}
+/* ícone escolhido ou carregado: a cheio */
+#tabs button[aria-selected=true] .ica,#lado .ib:active .ica,details[open]>summary .ica{stroke-width:2.6!important}
+#tabs button,#lado .ib{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#dica{position:fixed!important;z-index:9500;left:0;top:0;margin:0;padding:1px 6px!important;background:#fff!important;color:#d8291f!important;font:400 12px/16px Jost,"Century Gothic",Futura,system-ui,sans-serif!important;white-space:nowrap;pointer-events:none}#dica[hidden]{display:none!important}
+#lado{position:fixed;left:0;top:90px;width:80px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3;font-size:11px}
+#lado button:hover,#lado [aria-pressed=true]{color:var(--fio)}
+#estado{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:10px;line-height:14px;color:var(--fio);pointer-events:none}#estado.mal{color:#b3261e}
+main{position:relative;margin:0 auto;padding:150px 40px 90px var(--side);max-width:1360px}
+/* Percurso */
+#exp{padding-top:0}
+#fio{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:var(--fio);overflow:visible}
+.mom{display:grid;grid-template-columns:1fr 1fr;gap:0 9%;align-items:center;margin-bottom:130px;position:relative}
+.mom .m{height:340px;position:relative}
+.mom.dir .m{order:2}
+.mom h2{font-size:15px;color:var(--muted);margin-bottom:10px}
+.mom p{font-size:clamp(19px,1.55vw,23px);line-height:1.5;max-width:27em;text-wrap:pretty}
+.mom p+p{margin-top:.7em}
+.mom.um{display:block;margin-block:40px 150px}
+.mom.um p{font-size:clamp(28px,3.7vw,54px);line-height:1.18;max-width:13.5em;text-wrap:balance}
+.mom.um .m{height:170px}
+.mom .m:is([data-m=muitas],[data-m=malha],[data-m=tentar],[data-m=lar]){height:460px}
+.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.6s .5s}.m img.on{opacity:1}
+.mom.hoje{margin-bottom:0;align-items:start}
+.mom.hoje .m{height:300px}
+.saidas{grid-column:1/-1;order:3;display:grid;grid-template-columns:1fr 1fr;gap:0 9%;margin-top:70px}
+.saidas button{font-size:clamp(28px,3vw,42px);line-height:1.2;justify-self:center}.saidas button:hover{color:var(--fio)}
+/* Experiências e Amigos */
+.intro{font-size:clamp(22px,2.2vw,32px);line-height:1.35;max-width:24em;margin-bottom:46px;text-wrap:pretty}
+.fila{position:relative;padding-left:64px}
+.fila>svg{position:absolute;left:0;top:0;width:44px;height:100%;fill:var(--fio);overflow:visible}
+.no{padding-bottom:56px;max-width:760px;position:relative}
+.no h3{font-size:24px;font-weight:500;line-height:1.25}.no .ano{color:var(--muted);font-size:16px}
+.no p{white-space:pre-line;margin-top:6px}
+.no img,.am img{display:block;max-width:100%;max-height:460px;margin-top:14px}
+.no a,.am a{display:inline-block;margin-top:8px;text-decoration:none;border-bottom:2px solid var(--fio);overflow-wrap:anywhere}
+.roda{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:46px 50px}
+.am h3{font-size:22px;font-weight:500}.am p{margin-top:4px;white-space:pre-line}
+.am img{width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 0 12px}
+.obras{color:var(--muted);font-size:20px}
+/* escrever: caixas de texto brancas, com contorno fino */
+.ed{display:grid;gap:10px;max-width:620px;margin-bottom:46px}
+.ed label{display:grid;gap:3px;font-size:15px;color:var(--muted)}
+.ed :is(input:not([type=file]),textarea){width:100%;background:#fff;color:#000;border:1px solid #d4d5d8;padding:8px 10px;outline:0}
+.ed :is(input,textarea)::placeholder{color:#55585c;opacity:1}
+.ed :is(input,textarea):focus{outline:2px solid #000;outline-offset:1px}
+.ed textarea{resize:none;field-sizing:content;min-height:4.6em}
+.lin{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+.b{border-bottom:2px solid var(--fio)}.b:hover{color:var(--fio)}
+.arm{color:var(--fio)}
+@media(max-width:820px){
+ :root{--side:16px}h1{left:56px;font-size:20px;top:27px}#ini{left:12px;top:15px}#ini svg{width:38px}
+ #estado{position:static}#tabs{left:16px;top:60px;gap:10px 16px}main{padding:112px 16px 70px 16px}
+ #lado{top:auto;right:0;bottom:0;width:auto;flex-direction:row;justify-content:center;gap:0;padding-bottom:env(safe-area-inset-bottom,0px);background:#fff}#lado:has(#editar:not([hidden])){border-top:1px solid #000}#lado button{height:44px;padding:0 24px;font-size:13px}#lado #estado:not(:empty){padding:0 16px}
+ .mom{display:block;margin-bottom:56px}.mom .m{height:230px}.mom .t{padding:34px 0 0 30px}.mom.um .m{height:110px}.mom.um .t{padding-top:0}
+ .mom .m:is([data-m=muitas],[data-m=malha],[data-m=tentar],[data-m=lar]){height:320px}.mom.hoje .m{height:200px}.saidas{gap:0 10px}.saidas button{font-size:26px}
+ .fila{padding-left:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>html body #obras{position:absolute;z-index:3;left:222px;top:32px;margin:0;font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}@media(max-width:820px){html body #obras{left:56px;top:37px;font-size:12px;line-height:14px}}</style></head><body>
+<!--a80pass-->
+<div id="a80pass"><svg></svg><b></b><i></i></div>
+<style>@layer a80p{html:has(#a80pass),html:has(#a80pass) body{overflow:hidden!important;scrollbar-gutter:auto!important}}#a80pass{position:fixed;inset:0;z-index:99999;cursor:pointer;background:#fff;overflow:hidden}#a80pass>svg{position:absolute;inset:0;width:100%;height:100%}#a80pass>b,#a80pass>i{position:absolute;left:0;top:0;color:#000;font:400 38px/1 Jost,"Century Gothic",Futura,system-ui,sans-serif;white-space:nowrap;transform-origin:0 0}#a80pass>i{white-space:normal;text-align:center;line-height:1.3;text-wrap:balance}#a80pass>a{position:absolute}#a80pass>nav{position:absolute;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 44px;transition:opacity .25s,visibility .25s}#a80pass button{all:unset;cursor:pointer;color:#000;font:400 clamp(17px,1.7vw,24px)/1.35 Jost,"Century Gothic",Futura,system-ui,sans-serif;padding:5px 0;transition:color .25s}#a80pass button:is(:hover,:focus-visible){color:color-mix(in srgb,#d8291f 58%,#000)}@layer a80p{h1{cursor:pointer!important;pointer-events:auto!important}}</style>
+<script>
+/* A PASSAGEM da página principal para a app. As peças são as mesmas do princípio ao fim: o logótipo, o nome e a linha circular.
+   Vindo da grelha (#circulo), o círculo cresce e o logótipo aparece lá dentro. Depois, igual nas duas entradas: o logótipo e o nome seguem juntos para o cabeçalho e a linha abre-se até sair do ecrã, mostrando a app.
+   Com ESCOLHA, o círculo é a página principal da app e fica à espera: 'modos' mostra Professor e Aluno (quem já chega com #professor ou #aluno segue logo); um seletor mostra os separadores que a app tem nesse momento. */
+{const COR='#d8291f',N=0,NOME="Vita'Art",SUMULA='O percurso da autora do projeto.',LOGO='<circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/>',ALVO='h1',ESCOLHA='#tabs>[role=tab]';
+const cx=document.getElementById('a80pass'),[svg,nome,sum]=cx.children,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,vizinhos=v=>{for(const e of document.body.children)if(e!==cx&&!/^(SCRIPT|STYLE|DIALOG)$/.test(e.tagName))e.inert=v};
+let falta=!!ESCOLHA&&!(ESCOLHA==='modos'&&['#professor','#aluno'].includes(location.hash));
+const fim=()=>{if(falta)return;if(ESCOLHA)vizinhos(false);cx.remove()};
+if(quieto&&!falta)fim();if(ESCOLHA||!quieto){
+  nome.textContent=NOME;sum.textContent=SUMULA;cx.addEventListener('click',fim);addEventListener('keydown',()=>cx.isConnected&&fim());
+  svg.innerHTML='<path fill="'+COR+'"/><g fill="none" stroke="#000" stroke-width="26">'+LOGO+'</g>';
+  const [fio,g]=svg.children,PI=Math.PI,suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2,entre=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),a=N*1.7+.6,b=N*2.3+1.1,
+    grelha=location.hash==='#circulo',CRESCE=grelha?750:0,ESPERA=CRESCE+450,DURA=1500,SAI=450;
+  let w=0,h=0,X,Y,R,ms=0,antes=0,visto='',calmo=0,espera=0,alvo=null,letra=false;
+  // o nome só aparece com o tipo de letra certo, para não mudar a meio
+  nome.style.opacity=sum.style.opacity=0;const pronta=()=>letra=true;setTimeout(pronta,1500);try{document.fonts.load('38px Jost').then(pronta,pronta)}catch(e){pronta()}
+  let nav,casa;
+  if(ESCOLHA){
+    casa=document.createElement('a');casa.setAttribute('aria-label',"8a80'artes, página inicial");nav=document.createElement('nav');cx.append(casa,nav);
+    const opcoes=()=>ESCOLHA==='modos'?[['Professor','prof'],['Aluno','aluno']]:[...document.querySelectorAll(ESCOLHA)].filter(e=>getComputedStyle(e).display!=='none').map(e=>[e.textContent.trim(),e]);let lista=[],nomes='';
+    nav.atualiza=()=>{lista=opcoes();const n=lista.map(o=>o[0]).join('|');if(n===nomes)return;nomes=n;nav.replaceChildren(...lista.map((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.dataset.j=j;return b}))};nav.atualiza();
+    nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(!falta)return;falta=false;const o=lista[b.dataset.j][1];vizinhos(false);if(ESCOLHA==='modos')dispatchEvent(new CustomEvent('a80escolha',{detail:o}));else o.click();calmo=espera=0;if(quieto)fim()});
+    // enquanto espera, as teclas não chegam à app que está por trás
+    addEventListener('keydown',e=>{if(falta)e.stopImmediatePropagation()},true);
+    if(ESCOLHA!=='modos')addEventListener('click',e=>{if(!cx.isConnected&&e.target.closest?.(ALVO)){e.preventDefault();e.stopImmediatePropagation();a80inicio()}},true);
+    // voltar à página principal da app: o nome, no cabeçalho
+    window.a80inicio=()=>{if(cx.isConnected)return;falta=true;alvo=null;ms=ESPERA-1;antes=calmo=espera=0;visto='';cx.style.pointerEvents='';document.body.prepend(cx);cx.animate([{opacity:0},{opacity:1}],quieto?0:350);quadro(performance.now());nav.firstChild?.focus({preventScroll:true})}}
+  // as mesmas medidas da subpágina da página principal
+  const medidas=()=>{w=innerWidth;h=innerHeight;const alto=ESCOLHA?Math.max(45,nav.offsetHeight+10):10;R=Math.max(70,Math.min(w*.39,(h-alto-70)*.36,260));X=w/2;Y=Math.max(R+20,(h-alto-26)/2)};
+  // a linha circular, irregular como na página principal; ao crescer, a espessura mantém-se
+  const aro=q=>{const fora=[],dentro=[];for(let j=0;j<180;j++){const t=2*PI*j/180,z=q*(1+.024*Math.sin(2*t+a)+.016*Math.sin(3*t+b)+.007*Math.sin(5*t+a*2)),e=Math.max(1.6,Math.min(q,R*1.3)*(.021+.013*Math.sin(t+b)+.008*Math.sin(3*t+a)));
+    for(const[l,v]of[[fora,z],[dentro,z-e]])l.push((X+v*Math.cos(t)).toFixed(2)+' '+(Y+v*Math.sin(t)).toFixed(2))}return'M'+fora.join('L')+'ZM'+dentro.reverse().join('L')+'Z'};
+  function quadro(agora){if(!cx.isConnected)return;
+    const dt=antes?Math.min(40,agora-antes):0;antes=agora;let destino=alvo;
+    // onde estão, na app, o logótipo e o nome. O círculo espera até o cabeçalho estar quieto; depois, o destino já não muda
+    if(alvo){ms+=dt;if(w!==innerWidth||h!==innerHeight)return fim()}
+    else{medidas();const el=document.querySelector('#ini svg,#a80ini svg'),z=el&&el.getBoundingClientRect(),no=document.querySelector(ALVO),r=no&&no.getBoundingClientRect(),fs=no&&parseFloat(getComputedStyle(no,ALVO.startsWith('#px')?'::after':null).fontSize)||38,
+        q=z&&z.width?{x:z.left,y:z.top,w:z.width}:{x:8,y:12,w:86},chave=[q.x,q.y,q.w,r&&r.left,r&&r.top,fs,w,h].map(Math.round).join();
+      destino={fs,logo:q,x:r&&r.height?r.left:119,y:r&&r.height?r.top+(r.height-fs)/2:19};
+      if(chave!==visto||!z||!z.width||!letra){visto=chave;calmo=0}else calmo+=dt;espera+=dt;
+      ms=Math.min(ms+dt,ESPERA-1);if(!falta&&(calmo>(ESCOLHA?60:250)||espera>4000))alvo=destino;
+      if(ESCOLHA){vizinhos(true);nav.atualiza();const i=document.querySelector('#ini,#a80ini');if(i&&!casa.href)casa.href=i.href}}
+    const t=entre(ms,ESPERA,ESPERA+DURA),c=grelha?suave(entre(ms,250,CRESCE+100)):1,esc=.62+.38*c,mix=(p,q,u)=>p+(q-p)*u;
+    // a linha: cresce até ao tamanho da subpágina e, no fim, abre-se até sair do ecrã
+    const longe=Math.hypot(w,h)*.62+30,ra=entre(t,.04,.8);fio.setAttribute('d',aro(mix(R*esc,longe,ra*ra*(1.6-.6*ra))));
+    // o logótipo vai à frente e o nome dá-lhe passagem, para nunca se sobreporem
+    const u=suave(entre(t,.08,.8)),nx=suave(entre(t,.14,.85)),ny=suave(entre(t,.3,1)),L=destino.logo,lw0=Math.max(56,R*.46)*esc,lx=mix(X-lw0/2,L.x,u),ly=mix(Y-R*esc*.34-lw0*.604,L.y,u),k=mix(lw0,L.w,u)/1288;
+    g.setAttribute('transform',`translate(${lx} ${ly}) scale(${k}) translate(-322 -577)`);g.style.opacity=grelha?entre(c,.45,1):1;
+    const nw=nome.offsetWidth||1,s=Math.min(R*.5/38,R*1.62/nw)*esc;
+    nome.style.transition='opacity .25s';nome.style.opacity=letra?1:0;
+    nome.style.transform=`translate(${mix(X-nw*s/2,destino.x,nx)}px,${mix(Y+R*esc*.02-19*s,destino.y,ny)}px) scale(${mix(s,destino.fs/38,nx)})`;
+    sum.style.cssText=`width:${R*1.36}px;font-size:${Math.max(14,Math.min(23,R*.105))}px;transition:opacity .2s;opacity:${letra?1-entre(t,0,.14):0};transform:translate(${X-R*.68*esc}px,${Y+R*.33*esc}px) scale(${esc})`;
+    if(ESCOLHA){const v=falta&&letra;cx.style.cursor=falta?'default':'pointer';nav.style.cssText=`top:${Y+R+36}px;opacity:${v?1:0};visibility:${v?'visible':'hidden'}`;
+      casa.style.cssText=`left:${lx}px;top:${ly}px;width:${lw0}px;height:${lw0*.604}px;visibility:${v?'visible':'hidden'}`;g.style.transition='stroke .25s';g.style.stroke=v&&casa.matches(':is(:hover,:focus-visible)')?COR:'#000'}
+    // só depois de o logótipo e o nome chegarem ao lugar é que o branco se levanta e mostra a app
+    const f=entre(ms,ESPERA+DURA*.97,ESPERA+DURA*.97+SAI);cx.style.background=`rgb(255 255 255/${1-f})`;if(f>0)cx.style.pointerEvents='none';
+    if(ms>ESPERA+DURA+60&&f===1)fim();else requestAnimationFrame(quadro)}
+  try{quadro(performance.now())}catch(e){fim()}
+}}
+</script>
+<!--/a80pass-->
+<a id="ini" href="../" aria-label="8a80'artes, página inicial"><svg viewBox="322 577 1288 778" aria-hidden="true"><circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/></svg></a>
+<h1><button type="button">Vita'Art</button></h1><p id="obras">Ainda em construção...</p><span id="a80cred"><span title="Versão">V1.26-12-28-3</span> por <a href="mailto:geral@8a80artes.pt">8a80artes</a> no Claude Pro</span>
+<div id="tabs" role="tablist"><button role="tab" data-t="percurso" aria-selected="true"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><circle cx="19" cy="4.5" r="2.6"/></g><circle cx="4.8" cy="19" r="2.3"/><path d="M7.1 19H15a4 4 0 0 0 0-8H9a3.25 3.25 0 0 1 0-6.5h7.5"/></svg><span class="nm">Percurso/Experiências</span></button><button role="tab" data-t="ami" aria-selected="false"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><path d="M12 14c-2.3-1.5-4-3-4-4.8A2.05 2.05 0 0 1 12 8.3a2.05 2.05 0 0 1 4 .9c0 1.8-1.7 3.3-4 4.8z"/></g><path d="M3 4h18v12.5h-8.5L7.5 21v-4.5H3z"/></svg><span class="nm">Amigos</span></button></div>
+<main id="percurso" role="tabpanel">
+<svg id="fio" aria-hidden="true"><path/></svg>
+<section class="mom"><div class="m" data-m="guache"></div><div class="t"><h2>O guache vermelho</h2>
+<p>Gosto de experimentar.</p><p>Lembro-me de encontrar, quando era pequena, um guache vermelho no quintal. Fiquei fascinada com a cor e experimentei pintar. Nunca tive problemas em errar e voltar a fazer.</p></div></section>
+<section class="mom dir"><div class="m" data-m="malha"></div><div class="t"><h2>Os meus pais</h2>
+<p>Os meus pais sempre nos incentivaram, a mim e às minhas duas irmãs. Davam-nos liberdade para experimentar, sair e ir de férias.</p><p>O meu pai incentivou-me a mergulhar, a caçar, a conduzir. A minha mãe ensinou-me a cozinhar, a tricotar, a fazer croché e a tirar moldes. E muito conversámos.</p><p>Dos dois recebi o respeito por ser mulher e por ser gente.</p><p>E eu experimentava tudo, sem medo.</p></div></section>
+<section class="mom"><div class="m" data-m="tentar"><img src="desenho-1.webp" width="1200" height="1001" alt="Desenho da autora: duas figuras com cornos, em vermelhos e laranjas, com forquilhas verdes, sobre um quadrado negro."></div><div class="t"><h2>O meu esforço e critério</h2>
+<p>Nunca pensei em ser uma artista plástica muito famosa, porque achava que não desenhava nem pintava assim tão bem. Mas confiava no meu esforço e critério.</p><p>Desenhava, pintava, estragava, voltava a pintar, até ficar satisfeita.</p></div></section>
+<section class="mom dir"><div class="m" data-m="muitas"></div><div class="t"><h2>Muitas coisas</h2>
+<p>Também tinha curiosidade pelas outras «artes». Gostava de ler, mas também de matemática e de ciências. Nunca soube bem o que fazer, porque gostava de muitas coisas. Aliás, sempre acharam que eu não sabia o que queria. E era verdade!</p></div></section>
+<section class="mom um"><div class="t"><p>No fundo, há uma linha que une todos os meus pensamentos e o meu percurso até ao momento.</p></div><div class="m" data-m="linha"></div></section>
+<section class="mom"><div class="m" data-m="onda"></div><div class="t"><h2>Gostava de tudo</h2>
+<p>Na altura, gostava de desenhar, gostava de ensinar, gostava da escola, gostava das artes, gostava de tudo.</p><p>E o percurso foi-se fazendo, às vezes com dor, falta de maturidade e escolhas menos conscientes, mas, felizmente, com muito boa companhia, muitos bons amigos e a família sempre presente. E com muita diversão, posso dizê-lo.</p></div></section>
+<section class="mom dir"><div class="m" data-m="casa"></div><div class="t"><h2>Arquitetura</h2>
+<p>Decidi seguir o campo das artes visuais, sempre com um pé na matemática e nas ciências exatas. Fiz o curso superior de Arquitetura na ESAP, a Escola Superior Artística do Porto.</p><p>Foi difícil. Não sabia o que decidir na arquitetura, nem o que era a arquitetura, mas fui explorando o desenho e a capacidade de conceptualizar, sintetizar e desenhar rapidamente.</p></div></section>
+<section class="mom"><div class="m" data-m="geo"></div><div class="t"><h2>Ensinar</h2>
+<p>Acabado o curso, não quis fazer dele a minha profissão. Surgiu a oportunidade e ingressei no ensino, primeiro no desenho assistido por computador. Já antes tinha ajudado os meus pais na área do desenho técnico e, enquanto estudava Arquitetura, tinha começado a dar apoio pedagógico em geometria descritiva e projetiva.</p><p>O percurso no ensino foi-se desenvolvendo e, ao mesmo tempo, comecei a testar e a experimentar outras coisas, que não tinha podido fazer durante a formação académica, por falta de tempo, claro.</p></div></section>
+<section class="mom dir"><div class="m" data-m="lar"></div><div class="t"><h2>O meu lar</h2>
+<p>Mais tarde encontrei alguém com quem, depois de muita luta, fiz o meu lar.</p><p>E vieram dois filhos, que amo muito.</p><p>Lágrimas. Ops.</p><p>Fui crescendo com eles, sem querer viver neles.</p><p>Agora tenho espaço para continuar o meu caminho.</p></div></section>
+<section class="mom hoje"><div class="m" data-m="fim"></div><div class="t"><h2>Hoje</h2>
+<p>Hoje, com a ajuda da inteligência artificial, reúno aqui as minhas ideias. É um ponto de partida.</p><p>Deixo também um fio com as minhas experiências. E, para quem se quiser juntar a mim, vou abrir a página dos meus amigos.</p></div>
+<div class="saidas"><button type="button" data-ir="ami">Amigos</button></div></section>
+</main>
+<main id="exp" role="tabpanel"><p class="intro">Um fio com as minhas experiências.</p><div class="ed-lugar"></div><div class="fila"><svg aria-hidden="true"><path/></svg><div class="lista"></div></div></main>
+<main id="ami" role="tabpanel" hidden><p class="intro">A página dos meus amigos e de quem se quiser juntar a mim.</p><div class="ed-lugar"></div><div class="lista roda"></div></main>
+<nav id="lado" aria-label="Ações"><button type="button" id="editar" aria-pressed="false" hidden>Editar</button><p id="estado" role="status"></p></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- a linha: pontos [x,y,espessura], com desenho próprio em cada momento ----------
+const PI=Math.PI,sin=Math.sin,cos=Math.cos,mix=(a,b,t)=>a+(b-a)*t;
+const curva=(p,q,r,s,n,e0,e1)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p[0]+3*u*u*t*q[0]+3*u*t*t*r[0]+t*t*t*s[0],u*u*u*p[1]+3*u*u*t*q[1]+3*u*t*t*r[1]+t*t*t*s[1],mix(e0,e1,t)])}return o};
+const retas=(l,e,passo=.012)=>{const o=[];l.forEach((p,i)=>{if(!i)return o.push([p[0],p[1],e]);const a=l[i-1],n=Math.max(1,Math.round(Math.hypot(p[0]-a[0],p[1]-a[1])/passo));for(let j=1;j<=n;j++)o.push([mix(a[0],p[0],j/n),mix(a[1],p[1],j/n),e])});return o};
+/* cada desenho vive numa caixa de 0 a 1 (altura = 1) e devolve a linha principal e os fios que nascem dela: {l, f:[{de, l}]} */
+/* letra feita à mão: cada sinal é uma lista de traços, numa caixa de 1 por 1 */
+const SINAL={a:[.6,[[.44,.52],[.2,.46],[.05,.74],[.18,1],[.4,.8],[.45,.5],[.44,.86],[.58,1]]],b:[.55,[[.1,.05],[.08,.5],[.1,.96],[.13,.68],[.32,.5],[.47,.74],[.32,1],[.1,.93]]],c:[.52,[[.44,.56],[.22,.48],[.05,.75],[.22,1],[.46,.9]]],r:[.46,[[.06,.5],[.12,.75],[.12,1],[.13,.7],[.28,.5],[.42,.55]]],
+ '+':[.66,[[.08,.7],[.3,.69],[.52,.7]],[[.3,.46],[.31,.7],[.3,.94]]],'=':[.68,[[.08,.6],[.3,.585],[.54,.6]],[[.08,.8],[.3,.79],[.54,.8]]],'²':[.36,[[.03,.16],[.12,.03],[.24,.14],[.16,.32],[.02,.48],[.14,.47],[.28,.48]]],
+ π:[.66,[[.02,.58],[.12,.48],[.34,.5],[.58,.48]],[[.2,.5],[.19,.75],[.09,1]],[[.42,.5],[.4,.82],[.54,.99]]],A:[.62,[[.02,1],[.14,.55],[.27,.06],[.4,.55],[.52,1]],[[.1,.7],[.28,.68],[.45,.7]]]};
+const liso=(q,n)=>{const o=[];for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],d=q[i+2]||c;for(let j=i?1:0;j<=n;j++){const t=j/n,h=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t);o.push([h(0),h(1)])}}return o};
+const escreve=(t,x,y,m)=>{const o=[];for(const c of t){const[w,...T]=SINAL[c];T.forEach(q=>o.push(liso(q,7).map(p=>[x+p[0]*m,y+p[1]*m,2])));x+=w*m}return o};
+const MOT={
+ guache(){const o=[],V=7;for(let i=0;i<=420;i++){const t=i/420,y=.16+.5*t+.03*sin(t*9),z=t*V,f=z%1,dir=Math.floor(z)%2?1-f:f,s=(1-cos(PI*dir))/2,larg=.36*sin(PI*Math.min(1,.28+t*.75));o.push([(s-.5)*2*larg+.02*sin(t*23),y+.018*sin(z*PI),mix(46,30,t)*(.82+.18*sin(t*31))])}
+  const u=o.at(-1);return{l:[...o,...curva(u,[u[0]*.6,u[1]+.13],[.03,.8],[0,1],60,26,3)]}},
+ malha(){const o=[],f=[],F=2,N=7,fio=(de,l)=>f.push({de,l}),Y=.15;
+  // duas voltas de croché
+  for(let v=0;v<F;v++)for(let i=0;i<=150;i++){const t=i/150,d=v%2?-1:1,a=t*N*2*PI;o.push([d*mix(-.42,.42,t)-d*.075*sin(a),Y+v*.125+.056*cos(a),2.6]);if(i===150&&v<F-1){const u=o.at(-1),q=[u[0],u[1]+.125];o.push(...curva(u,[u[0]+d*.12,u[1]],[q[0]+d*.12,q[1]],q,24,2.6,2.6))}}
+  // frente da camisa: ombro, cava, lado e bainha; depois o meio da frente e o decote
+  const u=o.at(-1),g=[-.27,.43],om=[-.44,.47],ax=[-.52,.655],la=[-.5,.9],bh=[-.15,.92],df=[-.15,.53],
+   cava=curva(om,[-.38,.54],[-.39,.65],ax,30,2.6,2.6),dec=curva(df,[-.22,.53],[-.27,.5],g,20,2.4,2.4),
+   L=[...curva([0,0],[0,.07],[-.78,.02],o[0],60,3,2.6),...o,...curva(u,[u[0]-.1,u[1]],[-.2,.35],g,30,2.6,2.6),...retas([g,om],2.6),...cava,...retas([ax,[-.485,.78],la],2.6),...curva(la,[-.4,.925],[-.28,.925],bh,20,2.6,2.6),...curva(bh,[-.1,.92],[0,.91],[0,1],30,2.6,3)];
+  fio(.62,[...retas([bh,df],2.4),...dec]);
+  const dentro=(l,c,k)=>l.map(p=>[c[0]+(p[0]-c[0])*k[0],c[1]+(p[1]-c[1])*k[1],1.3]),traco=(de,l)=>{for(let q=0;q<l.length-4;q+=9)fio(de+q/l.length*.12,l.slice(q,q+6))},
+   seta=(de,x,a,b)=>{fio(de,retas([[x,a],[x,b]],1.4));for(const[y,d]of[[a,1],[b,-1]])fio(de+.03,retas([[x-.014,y+d*.022],[x,y],[x+.014,y+d*.022]],1.4))},pique=(de,p,d)=>fio(de,retas([p,[p[0]+d[0],p[1]+d[1]]],1.6));
+  traco(.68,dentro([...retas([g,om],1),...cava,...retas([ax,[-.485,.78],la],1),...curva(la,[-.4,.925],[-.28,.925],bh,24,1,1),...retas([bh,df],1),...dec],[-.31,.7],[.86,.9]));
+  seta(.78,-.235,.6,.82);for(let k=0;k<4;k++){const c=[];for(let q=0;q<=20;q++)c.push([-.185+.008*cos(q/20*6.6),.585+k*.085+.008*sin(q/20*6.6),1.3]);fio(.8+k*.02,c)}
+  fio(.8,[...curva([-.37,.72],[-.352,.765],[-.352,.785],[-.37,.83],14,1.4,1.4),...curva([-.37,.83],[-.388,.785],[-.388,.765],[-.37,.72],14,1.4,1.4)]);pique(.76,[-.402,.56],[.022,-.004]);
+  // manga e punho
+  const a=[.08,.625],c=[.32,.425],b=[.56,.625],cab=[...curva(c,[.22,.425],[.2,.6],a,30,2.4,2.4)],ca2=curva(b,[.44,.6],[.42,.425],c,30,2.4,2.4),mg=[...cab,...retas([a,[.16,.84],[.48,.84],b],2.4),...ca2];
+  fio(.34,[...curva([.42,Y+.125+.056],[.5,.4],[.4,.36],c,30,2.4,2.4),...mg]);traco(.7,dentro(mg,[.32,.68],[.86,.86]));seta(.8,.32,.54,.76);pique(.76,[.189,.545],[.02,.012]);pique(.78,[.451,.545],[-.02,.012]);
+  fio(.84,retas([[.17,.885],[.47,.885],[.47,.955],[.17,.955],[.17,.885]],2.2));traco(.9,retas([[.185,.9],[.455,.9],[.455,.94],[.185,.94],[.185,.9]],1.2));
+  return{l:L,f}},
+ tentar(){const o=[],V=7.25,X=.13;for(let i=0;i<=1000;i++){const t=i/1000,a=-PI/2+t*V*2*PI,er=(1-t)**1.2,r=.415*(1+er*(.2*sin(a*.37+1)+.16*sin(a*1.31)));o.push([X+r*cos(a)+er*.07*sin(a*.61),.49+r*.97*sin(a)*(1-.1*er)+er*.04*cos(a*.43),t>.87?mix(2,9,Math.min(1,(t-.87)/.05)):1.6+1.4*sin(a*.7)**2])}
+  const u=o.at(-1);return{l:[...curva([0,0],[0,.05],[o[0][0]-.12,o[0][1]],o[0],24,3,2),...o,...curva(u,[u[0],u[1]+.26],[0,.86],[0,1],100,9,3)]}},
+ muitas(){const f=[],fio=(de,l)=>f.push({de,l});
+  // livros: um aberto e uma pilha
+  const S=[-.33,.225],B=[-.33,.42],pag=d=>[...curva(S,[S[0]+d*.07,.165],[S[0]+d*.16,.17],[S[0]+d*.24,.2],24,2.4,2.4),...retas([[S[0]+d*.24,.2],[S[0]+d*.245,.392]],2.4),...curva([S[0]+d*.245,.392],[S[0]+d*.16,.36],[S[0]+d*.07,.36],B,24,2.4,2.4)];
+  fio(0,[...curva([0,0],[-.05,.13],[-.31,.04],S,50,3,2.4),...pag(-1),...pag(1).reverse(),...retas([S,B],2.4),...curva(B,[-.33,.5],[-.4,.55],[-.34,.63],30,2.4,2.4)]);
+  for(const d of[-1,1])for(let k=0;k<4;k++)fio(.4+k*.04,curva([S[0]+d*.035,.236+k*.036],[S[0]+d*.09,.206+k*.036],[S[0]+d*.14,.208+k*.036],[S[0]+d*(k===3?.14:.205),(k===3?.211:.226)+k*.036],20,1.3,1.3));
+  [[-.5,-.17,.63,.055],[-.55,-.13,.685,.075],[-.52,-.15,.76,.06]].forEach(([a,b,y,h],k)=>{fio(.5+k*.08,[...retas([[a,y],[b,y]],2.4),...curva([b,y],[b-.02,y+h*.3],[b-.02,y+h*.7],[b,y+h],12,2.4,2.4),...retas([[b,y+h],[a,y+h]],2.4),...curva([a,y+h],[a-.03,y+h*.8],[a-.03,y+h*.2],[a,y],14,2.4,2.4)]);
+   fio(.62+k*.08,retas([[b-.03,y+h*.36],[b-.015-h*.1,y+h*.36]].map((q,n)=>[n?b-.012:a+.1,q[1]]),1.1));fio(.64+k*.08,retas([[a+.05,y],[a+.05,y+h]],1.3))});
+  fio(.8,curva([-.33,.82],[-.32,.93],[-.02,.84],[0,1],50,2.4,3));
+  // cálculos: o triângulo de Pitágoras, a onda do seno e a área do círculo
+  const T=[[.19,.1],[.5,.31],[.19,.31],[.19,.1]];
+  fio(0,[...curva([0,0],[.02,.07],[.12,.02],T[0],40,3,2.4),...retas(T,2.4),...retas([T[0],T[1]],2.4),...curva(T[1],[.64,.4],[.63,.56],[.55,.64],40,2.4,2.4)]);
+  fio(.4,retas([[.19,.28],[.22,.28],[.22,.31]],1.4));
+  const on=[];for(let q=0;q<=160;q++){const t=q/160;on.push([mix(.55,.13,t),.64-.072*sin(t*4*PI),2.6])}
+  fio(.52,[...on,...curva([.13,.64],[.06,.72],[.01,.86],[0,1],50,2.6,3)]);fio(.6,retas([[.1,.64],[.59,.64]],1.2));fio(.62,retas([[.13,.54],[.13,.745]],1.2));
+  const ci=[];for(let q=0;q<=70;q++){const a=q/70*2.06*PI-.4;ci.push([.5+.058*cos(a),.87+.058*sin(a),2])}fio(.8,ci);fio(.86,retas([[.5,.87],[.541,.829]],1.4));
+  escreve('a²+b²=c²',.145,.375,.082).forEach((l,k)=>fio(.42+k*.02,l));escreve('A=πr²',.17,.83,.082).forEach((l,k)=>fio(.74+k*.02,l));
+  return{l:Array.from({length:221},(_,k)=>{const t=k/220;return[.035*sin(PI*t)*sin(3*PI*t),t,2.8]}),f}},
+ linha(L,e){const o=[];for(let i=0;i<=260;i++){const t=i/260;o.push([mix(e?-L:L,e?L:-L,t),.55+.16*sin(t*2*PI*1.1+.4)*(1-.4*t),2.5+7*sin(PI*t)**2])}return{l:o}},
+ onda(){const o=[];for(let i=0;i<=420;i++){const t=i/420,a=t*2*PI*2,v=sin(PI*t)**2;let x=.42*sin(a)*v**.5,y=t+.1*sin(2*a)*v**.6;o.push([x,y,3+3.2*sin(t*17)**2+(t>.28&&t<.4?4*sin((t-.28)/.12*PI):0)])}return{l:o}},
+ casa(){const e=2.8,l=retas([[0,0],[0,.13],[.42,.42],[.42,.9],[.3,.9],[.3,.6],[.13,.6],[.13,.9],[-.42,.9],[-.42,.42],[0,.13],[0,1]],e);
+  const w=retas([[-.3,.5],[-.12,.5],[-.12,.68],[-.3,.68],[-.3,.5],[-.21,.5],[-.21,.68]],1.6),c=retas([[-.52,.42],[-.52,.9]],1.2),g=retas([[-.6,.9],[.6,.9]],1.4),
+   m=retas([[-.55,.45],[-.49,.39]],1.2),k=retas([[-.55,.93],[-.49,.87]],1.2);return{l,f:[{de:.62,l:w},{de:.5,l:g},{de:.7,l:c},{de:.72,l:m},{de:.74,l:k}]}},
+ geo(){const A=[-.3,.36],B=[.02,.1],C=[.3,.3],a=[-.3,.82],b=[.02,.66],c=[.3,.9],l=[...retas([[0,0],B,C,A,B],2.8),...retas([B,b],1.6),...retas([b,c,a,b],2.8)],u=l.at(-1);
+  return{l:[...l,...retas([b,[0,1]],2.8)],f:[{de:.3,l:retas([[-.5,.52],[.5,.52]],1.6)},{de:.45,l:retas([A,a],1.1)},{de:.4,l:retas([C,c],1.1)}]}},
+ // duas linhas encontram-se, seguem entrançadas e fazem um ninho; os fios dos filhos levantam voo e a linha continua
+ lar(){const f=[],e=2.8,E0=[-.1,.46],tr=d=>{const o=[];for(let i=0;i<=110;i++){const t=i/110;o.push([mix(.06,E0[0],t)+d*.036*sin(t*3*PI),mix(.17,E0[1],t)+d*.012*sin(t*3*PI),e])}return o},
+   ninho=(V,k)=>{const o=[];for(let i=0;i<=360;i++){const t=i/360,a=-PI/2-.35-t*V*2*PI*k,g=1-.16*sin(t*7+k)**2-.1*t;o.push([.0+.36*g*cos(a)+.02*sin(t*19),.7+.055*t+.145*g*sin(a)+.03*(cos(a)**2)*-1+.012*sin(t*23+k),1.7+1.7*sin(t*11+k)**2])}return o},
+   N1=ninho(3.6,1),N2=ninho(4.3,-1),n1=N1.at(-1),n2=N2.at(-1),T1=tr(-1),T2=tr(1);
+  f.push({de:0,l:[...curva([-.58,.05],[-.36,.2],[.04,.0],T2[0],70,2.2,e),...T2,...curva(T2.at(-1),[-.17,.54],[-.02,N2[0][1]-.02],N2[0],30,e,N2[0][2]),...N2]});
+  const voo=(a,b,c,d,x,y)=>[...curva(a,b,c,d,70,2,2),...curva(d,[2*d[0]-c[0],2*d[1]-c[1]],x,y,70,2,2.2)];
+  f.push({de:.55,l:voo([.02,.66],[.03,.5],[.1,.4],[.24,.42],[.3,.24],[.43,.2])},{de:.68,l:voo([.12,.68],[.16,.58],[.22,.54],[.33,.57],[.44,.55],[.52,.42])});
+  const ave=(de,x,y,k)=>f.push({de,l:liso([[x-.085*k,y-.012*k],[x-.05*k,y-.05*k],[x-.012*k,y-.03*k],[x,y],[x+.018*k,y-.045*k],[x+.06*k,y-.075*k],[x+.105*k,y-.05*k]],10).map((q,n)=>[...q,1.4+2.2*sin(n/60*PI)])});ave(.92,.43,.2,1);ave(.97,.52,.42,.8);
+  return{l:[...curva([0,0],[0,.09],[.07,.09],T1[0],30,3,e),...T1,...curva(T1.at(-1),[-.12,.54],[-.2,N1[0][1]-.02],N1[0],30,e,N1[0][2]),...N1,...curva(n1,[2*n1[0]-N1.at(-12)[0],2*n1[1]-N1.at(-12)[1]],[0,.9],[0,1],50,n1[2],3)],f}},
+ fim(){return{l:curva([0,0],[.1,.3],[-.1,.55],[0,.85],80,3,4)}}};
+let pedacos=[],feito=0,meta=0,vivo=0;
+function fita(P,sem){const n=P.length,E=[],D=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],h=Math.hypot(dx,dy)||1,e=P[i][2]/2*(1+.22*sin(i*.045+sem)+.1*sin(i*.013+sem*3));E.push([P[i][0]-dy/h*e,P[i][1]+dx/h*e]);D.push([P[i][0]+dy/h*e,P[i][1]-dx/h*e])}
+ const o=[];for(let i=0;i<n-1;i+=6){const j=Math.min(n-1,i+7),f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),y=Math.max(...P.slice(i,j+1).map(p=>p[1]));o.push({y,d:'M'+E.slice(i,j+1).map(f).join('L')+'L'+D.slice(i,j+1).reverse().map(f).join('L')+'Z'})}return o}
+function desenha(){const pg=$('#percurso');if(pg.hidden)return;const o=pg.getBoundingClientRect(),estreito=innerWidth<=820,todos=[];let fim=null,ordem=0;
+ const junta=(P,de)=>fita(P,ordem*.7).forEach((x,i,a)=>todos.push({...x,o:de===undefined?ordem+i/a.length:de+i/a.length*.35}));
+ $$('.m').forEach((m,i)=>{const r=m.getBoundingClientRect(),x=r.left-o.left+r.width/2,y=r.top-o.top,h=r.height,w=Math.min(h,r.width/1.24),t=m.dataset.m,M=MOT[t](r.width/2/h,estreito),kx=t==='linha'?h:w,pt=p=>[x+p[0]*kx,y+p[1]*h,p[2]*(estreito?.8:1)];
+  const l=M.l.map(pt);if(fim){const q=l[0],tx=m.parentElement.previousElementSibling?.querySelector?.('.t')?.getBoundingClientRect();
+    const tl=t==='linha'?m.previousElementSibling.getBoundingClientRect():null;if(estreito&&tx&&tx.bottom-o.top>fim[1]){const g=7,a=tx.top-o.top+14,b=(tl||tx).bottom-o.top-6;junta([...curva(fim,[fim[0],fim[1]+30],[g,a-50],[g,a],50,3,3),...curva([g,a],[g+4,a+40],[g-4,b-40],[g,b],Math.max(20,Math.round((b-a)/5)),3,3),...curva([g,b],[g,b+50],tl?[q[0]-6,q[1]-20]:[q[0],q[1]-46],q,50,3,3)])}
+    else{const d=Math.max(60,(q[1]-fim[1])*.62);if(t==='linha')junta(curva(fim,[fim[0],fim[1]+130],[q[0]+90,q[1]-120],q,160,3,3));else junta(curva(fim,fim[3]?[fim[0]+(estreito?40:-80),fim[1]+(estreito?20:30)]:[fim[0],fim[1]+d],[q[0],q[1]-d],q,120,3,3))}
+    ordem++}
+  junta(l);(M.f||[]).forEach(f=>junta(f.l.map(pt),ordem+f.de));ordem++;fim=[...l.at(-1).slice(0,2),3];if(t==='linha')fim[3]=1});
+ if(estreito){const tx=$('.hoje .t').getBoundingClientRect(),a=tx.top-o.top+14,b=tx.bottom-o.top-4;junta([...curva(fim,[fim[0],fim[1]+30],[7,a-40],[7,a],40,3,3),...curva([7,a],[11,a+40],[3,b-40],[7,b],Math.round((b-a)/5),3,3)]);ordem++;fim=[7,b]}
+ // o fim abre-se em dois fios: Experiências e Amigos
+ $$('.saidas button').forEach(b=>{const r=b.getBoundingClientRect(),X=r.left-o.left+r.width/2,Y=r.top-o.top-6;const P=curva(fim,[fim[0],fim[1]+(estreito?36:80)],[X,Y-(estreito?50:90)],[X,Y],110,3.6,3.6);junta(P,ordem)});
+ todos.sort((a,b)=>a.o-b.o);let mx=0;pedacos=todos.map(p=>({y:mx=Math.max(mx,p.y),d:p.d}));$('#fio path').setAttribute('d','');feito=0;rola()}
+function rola(){if($('#percurso').hidden)return;const lim=innerHeight*.8-$('#percurso').getBoundingClientRect().top,acaba=scrollY+innerHeight>document.documentElement.scrollHeight-60;meta=acaba||quieto?pedacos.length:pedacos.findIndex(p=>p.y>lim);if(meta<0)meta=pedacos.length;if(meta<feito)meta=feito;if(!vivo)vivo=requestAnimationFrame(anda)}
+function anda(){vivo=0;if(document.getElementById('a80pass')&&!quieto){vivo=requestAnimationFrame(anda);return}if(feito>=meta)return;const passo=quieto?1e9:Math.max(1.6,(meta-feito)*.045);feito=Math.min(meta,feito+passo);$('#fio path').setAttribute('d',pedacos.slice(0,Math.ceil(feito)).map(p=>p.d).join(''));vivo=requestAnimationFrame(anda)}
+addEventListener('scroll',rola,{passive:true});
+let larg=0;new ResizeObserver(()=>{const p=$('#percurso'),k=p.offsetWidth+'x'+p.offsetHeight;if(p.hidden||k===larg)return;const antes=feito;larg=k;desenha();feito=Math.min(antes,pedacos.length);if(antes)$('#fio path').setAttribute('d',pedacos.slice(0,feito).map(x=>x.d).join(''));rola()}).observe($('#percurso'));
+new IntersectionObserver((L,ob)=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{threshold:.45}).observe($('.m img'));
+// ---------- separadores ----------
+function abre(t){$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('main').forEach(m=>m.hidden=m.id!==t&&!(t==='percurso'&&m.id==='exp'));aberto=t;scrollTo(0,0);$('#editar').hidden=!podeEditar;lista(LST());if(t==='percurso')rola()}
+// as experiências ficam a seguir ao percurso, no mesmo separador
+const LST=()=>aberto==='percurso'?'exp':aberto;
+let aberto='percurso';
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)abre(b.dataset.t)};
+$('.saidas').onclick=e=>{const b=e.target.closest('button');if(b)abre(b.dataset.ir)};
+// ---------- experiências e amigos ----------
+let db=null,fotos=null,podeEditar=false,editar=false;const COL={exp:'experiencias',ami:'amigos'},D={exp:null,ami:null},foto=i=>/^[\w.-]+$/.test(i||'')?'/_blob/'+i:'';
+const CAMPOS={exp:[['titulo','O que experimentei'],['ano','Quando'],['texto','Conta como foi',1],['link','Ligação (https://…)']],ami:[['titulo','Nome'],['texto','O que faz ou o que nos une',1],['link','Ligação (https://…)']]};
+const estado=(t,m)=>{$('#estado').textContent=t;$('#estado').classList.toggle('mal',!!m)};
+const liga=u=>/^https:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'';
+function lista(t){const L=D[t],el=$('#'+t+' .lista');if($('#'+t+' .ed'))return;
+ const add=editar?`<p class="no"><button type="button" class="b" data-a="novo">+ ${t==='exp'?'Experiência':'Amigo'}</button></p>`:'';
+ const ac=x=>editar?`<div class="lin"><button type="button" class="b" data-a="mudar" data-i="${esc(x.id)}">Mudar</button><button type="button" data-a="apagar" data-i="${esc(x.id)}">Apagar</button></div>`:'';
+ el.innerHTML=add+(L&&L.length?L.map(x=>`<article class="${t==='exp'?'no':'am'}">${t==='ami'&&foto(x.foto)?`<img src="${foto(x.foto)}" alt="">`:''}${x.ano?`<p class="ano">${esc(x.ano)}</p>`:''}<h3>${esc(x.titulo)}</h3>${x.texto?`<p>${esc(x.texto)}</p>`:''}${t==='exp'&&foto(x.foto)?`<img src="${foto(x.foto)}" alt="">`:''}${liga(x.link)}${ac(x)}</article>`).join(''):L===null&&db?'<p class="obras">A abrir…</p>':'<p class="obras">Em construção...</p>');
+ if(t==='exp')fioLista()}
+function fioLista(){const f=$('.fila'),h=f.offsetHeight,p=$('.fila path'),n=$$('#exp .no h3');if(!h)return;const P=[];for(let y=-30;y<=h;y+=4)P.push([16+7*sin(y/70)+4*sin(y/29),y,3+1.2*sin(y/47)]);let d=fita(P,1).map(x=>x.d).join('');const o=f.getBoundingClientRect().top;n.forEach(e=>{const y=e.getBoundingClientRect().top-o+15,x=16+7*sin(y/70)+4*sin(y/29);d+=`M${x-7} ${y}a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z`});p.setAttribute('d',d)}
+new ResizeObserver(fioLista).observe($('.fila'));
+function ficha(t,x){const l=$('#'+t+' .ed-lugar');l.innerHTML=`<form class="ed">${CAMPOS[t].map(([k,n,g])=>`<label>${n}${g?`<textarea name="${k}">${esc(x?.[k])}</textarea>`:`<input name="${k}" value="${esc(x?.[k])}" autocomplete="off">`}</label>`).join('')}${fotos?`<label>Fotografia${x?.foto?' (já tem uma; escolher outra substitui)':''}<input type="file" name="foto" accept="image/*"></label>`:''}<div class="lin"><button class="b">Guardar</button><button type="button" data-a="sair">Cancelar</button></div></form>`;
+ const f=l.firstChild;f.elements[0].focus();f.onsubmit=async e=>{e.preventDefault();const v={};CAMPOS[t].forEach(([k])=>v[k]=f.elements[k].value.trim());if(!v.titulo){estado('Falta '+(t==='exp'?'dizer o que experimentaste':'o nome'),1);f.elements.titulo.focus();return}if(v.link&&!/^https:\/\//i.test(v.link))v.link='https://'+v.link.replace(/^http:\/\//i,'');
+  const b=f.querySelector('.b');b.disabled=true;estado('A guardar…');try{const fi=f.elements.foto?.files[0];v.foto=x?.foto||'';if(fi)v.foto=await sobe(fi);v.em=x?.em||Date.now();const id=x?.id||'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await db.doc(COL[t]+'/'+id).set(v);l.innerHTML='';estado('Guardado');lista(t)}catch(er){b.disabled=false;estado('Não ficou guardado. Tenta de novo.',1)}}}
+async function sobe(fi){const im=await createImageBitmap(fi),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return ENVIA(bl)}
+for(const t of['exp','ami'])$('#'+t).addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=(D[t]||[]).find(y=>y.id===b.dataset.i),a=b.dataset.a;
+ if(a==='novo')ficha(t);if(a==='mudar'){ficha(t,x);scrollTo(0,0)}if(a==='sair'){$('#'+t+' .ed-lugar').innerHTML='';lista(t)}
+ if(a==='apagar'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Apagar mesmo?';setTimeout(()=>{b.classList.remove('arm');b.textContent='Apagar'},4000);return}try{await db.doc(COL[t]+'/'+x.id).delete();estado('Apagado')}catch(er){estado('Não foi apagado. Tenta de novo.',1)}}});
+$('#editar').onclick=()=>{editar=!editar;$('#editar').setAttribute('aria-pressed',editar);$('#editar').textContent=editar?'Terminar':'Editar';$$('.ed-lugar').forEach(l=>l.innerHTML='');estado('');lista(LST());if(editar&&aberto==='percurso')$('#exp').scrollIntoView({behavior:quieto?'auto':'smooth'})};
+let ENVIA=async()=>'';
+(async()=>{const usa=n=>self.claude?.use?claude.use(n).catch(()=>null):Promise.resolve(null);
+ db=await usa('db');if(!db){lista(LST());return}
+ const u=await usa('user');podeEditar=!!(await u?.canEdit?.());$('#editar').hidden=!podeEditar;
+ if(podeEditar){fotos=await usa('assets');if(fotos)ENVIA=async bl=>(await fotos.upload(bl)).id}
+ for(const t of['exp','ami']){const tempo=setTimeout(()=>{if(D[t]===null){D[t]=[];lista(t)}},10000);
+  db.collection(COL[t]).onSnapshot(q=>{clearTimeout(tempo);D[t]=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>t==='exp'?String(b.ano||'').localeCompare(String(a.ano||''),'pt',{numeric:true})||b.em-a.em:a.em-b.em);lista(t)},()=>{clearTimeout(tempo);D[t]=[];estado('Não consegui ler o que está guardado.',1);lista(t)})}
+})();
+</script>
+<style>@media print{#dica{display:none!important}}</style><div id="dica" aria-hidden="true" hidden></div>
+<script>
+/* nome do ícone: só enquanto o rato, o dedo ou o teclado está em cima */
+{const d=document.getElementById('dica'),Q='#tabs button,#lado .ib';let t,b=null;
+const alvo=n=>{n=n&&n.closest?n.closest(Q):null;return n&&n.querySelector('svg')&&n.querySelector('.nm,span')&&!n.closest('.pxlkon .pxlkt')?n:null};
+const poe=n=>{clearTimeout(t);b=n;if(!n){d.hidden=true;return}d.textContent=n.querySelector('.nm,span').textContent;d.hidden=false;const r=n.getBoundingClientRect(),w=d.offsetWidth;d.style.left=Math.max(4,Math.min(r.left+(r.width-w)/2,innerWidth-w-4))+'px';d.style.top=Math.max(2,(n.matches('[aria-selected=true],.pxtb.on')?n.querySelector('svg').getBoundingClientRect().top-3:Math.min(...[...n.querySelectorAll('svg *')].map(x=>x.getBoundingClientRect()).filter(q=>q.width||q.height).map(q=>q.top)))-d.offsetHeight-2)+'px'};
+const em=e=>{const p=e.touches[0],n=alvo(document.elementFromPoint(p.clientX,p.clientY));if(n!==b)poe(n)},solta=()=>{clearTimeout(t);t=setTimeout(()=>poe(null),700)};
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const n=alvo(e.target);if(n!==b)poe(n)}},true);
+document.documentElement.addEventListener('pointerleave',()=>poe(null));
+document.addEventListener('touchstart',e=>{if(alvo(e.target)||b)em(e)},{passive:true,capture:true});document.addEventListener('touchmove',e=>{if(alvo(e.target)||b)em(e)},{passive:true,capture:true});
+for(const x of['touchend','touchcancel'])document.addEventListener(x,()=>b&&solta(),true);
+document.addEventListener('focusin',e=>{const n=alvo(e.target);if(n&&n.matches(':focus-visible'))poe(n)});document.addEventListener('focusout',()=>poe(null))}
+</script>
+<style>
+/* seta: desce para o momento seguinte; desaparece no fim da página */
+#desce{position:fixed;left:50%;bottom:30px;z-index:4;translate:-50% 0;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;color:var(--fio)}
+#desce svg{display:block;width:20px;height:20px}#desce:hover{color:#000}
+@media(max-width:820px){#desce{bottom:env(safe-area-inset-bottom,0px)}}
+@media print{#desce{display:none!important}}
+</style>
+<button type="button" id="desce" aria-label="Descer" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3L7 11L13 3Z" fill="currentColor"/></svg></button>
+<script>
+{const b=document.getElementById('desce'),R=document.documentElement,ve=()=>{b.hidden=scrollY+innerHeight>R.scrollHeight-60};
+b.addEventListener('click',()=>{const n=[...document.querySelectorAll('main:not([hidden]) .mom')].map(m=>m.getBoundingClientRect().top-40).find(y=>y>innerHeight*.3);scrollBy({top:Math.min(n??1e9,innerHeight*.8),behavior:quieto?'auto':'smooth'})});
+addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);new ResizeObserver(ve).observe(document.body);ve()}
+</script>
+<style id="a80linhas">
+/* uma só linha preta, por baixo dos ícones (e no rodapé do telemóvel); caixas com contorno cinza claro, para estudar os afastamentos */
+@media screen{
+#tabs{right:40px;padding-bottom:4px;border-bottom:1px solid #000}
+.no,.am{outline:1px solid #d4d5d8;outline-offset:8px}
+@media (max-width:820px){#tabs{right:16px}#lado,#lado:has(#editar:not([hidden])){min-height:44px;justify-content:flex-start;border-top:1px solid #000}#lado button{padding:0 16px}#desce{background:none}}
+}</style>
+<style id="a80cores">
+/* separador escolhido: quadrado na cor da app, com o desenho a branco ou a preto; turma: só letra, a negrito, na cor da app */
+@media screen{
+html body #tabs#tabs button[aria-selected=true],html body #tabs#tabs button[aria-selected=true]:is(:hover,:focus-visible){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #tabs#tabs button[aria-selected=true] .ica{background:#d8291f!important;box-shadow:0 0 0 4px #d8291f!important;stroke-width:1.8!important}html body #tabs#tabs button[aria-selected=true] .ica g{fill:#fff!important}html body #tabs#tabs button[aria-selected=true] .ica g [stroke]{stroke:#fff!important}
+@media (hover:hover) and (min-width:821px){html body #tabs#tabs{padding-left:4px!important}}
+}
+</style>
+<style id="a80letra">
+/* TAMANHOS DE LETRA, iguais em todas as apps: --lt título · --ls subtítulo (médio) · --lx texto · --li indicações. O nome da app fica a 38 e, no telemóvel, a 20 */
+:root{--lt:14px;--ls:12px;--lx:12px;--li:9px}
+@media screen{
+html body :is(.mom .t h2){font-size:var(--ls)!important;font-weight:500!important}
+html body :is(main .intro,main .no h3,main .am h3){font-size:var(--lt)!important;font-weight:600!important}
+html body :is(main .obras,.no :is(p,a),.am :is(p,a),.ed :is(input,textarea,button),#lado#lado button){font-size:var(--lx)!important}
+html body :is(.ed label,.no .ano,#estado#estado){font-size:var(--li)!important}
+html body .ed :is(input,textarea){font-size:var(--lx)!important}
+html body :is(#dica#dica,#a80cred#a80cred,#a80cred#a80cred *){font-size:var(--li)!important}
+}
+</style>
+</body></html>
