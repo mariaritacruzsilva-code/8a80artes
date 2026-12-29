@@ -11,9 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* linguagem do 8a80'artes: fundo branco, preto e um só fio, o vermelho da linha Vita'Art */
-:root{color-scheme:light;--fio:#d8291f;--ink:#000;--muted:#55585c;--line:#dcdcdc;--side:93px}
+:root{color-scheme:light;--fio:#d8291f;--ink:#000;--muted:#55585c;--line:#dcdcdc;--side:93px;--topo:122px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:140px}
+/* zona fixa: logótipo, nome, separadores e linha ficam no topo; --topo é a altura até à linha e o fundo branco tapa o texto que passa por baixo */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--topo);background:#fff;z-index:2}
 body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0;font-weight:400}
 button,input,textarea{font:inherit;color:inherit;border-radius:0}
@@ -22,23 +24,23 @@ button:disabled{opacity:.4;cursor:default}
 a{color:inherit}
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 .dim{color:var(--muted)}
-#ini{position:absolute;z-index:6;left:12px;top:20px;color:#000;transition:color .25s}#ini:is(:hover,:focus-visible){color:var(--fio)}
+#ini{position:fixed;z-index:6;left:12px;top:20px;color:#000;transition:color .25s}#ini:is(:hover,:focus-visible){color:var(--fio)}
 #ini svg{display:block;width:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:26}
-h1{position:absolute;z-index:3;left:93px;top:38px;transform:translateY(-50%);font-size:38px;line-height:1;white-space:nowrap}
+h1{position:fixed;z-index:3;left:93px;top:38px;transform:translateY(-50%);font-size:38px;line-height:1;white-space:nowrap}
 /* versão e autoria: uma linha por baixo do nome, ao passar o rato */
-#a80cred{display:none;position:absolute;left:207px;top:19px;padding:20px 0 2px 12px;z-index:211;font:400 11px/16px Jost,"Century Gothic",Futura,system-ui,sans-serif!important;color:#000;white-space:nowrap}
+#a80cred{display:none;position:fixed;left:207px;top:19px;padding:20px 0 2px 12px;z-index:211;font:400 11px/16px Jost,"Century Gothic",Futura,system-ui,sans-serif!important;color:#000;white-space:nowrap}
 #a80cred a{color:inherit;font-size:inherit!important}
 @media (hover:hover){h1:hover+#a80cred,#a80cred:is(:hover,:focus-within){display:block}}
 @media(max-width:820px){#a80cred{left:116px;top:8px}}
 h1 button{all:unset;cursor:pointer;transition:color .25s}
-#tabs{position:absolute;left:96px;top:87px;display:flex;flex-wrap:wrap;gap:14px 30px;z-index:3}
+#tabs{position:fixed;left:96px;top:87px;display:flex;flex-wrap:wrap;gap:14px 30px;z-index:3}
 /* ícones: o nome aparece ao passar o rato ou o dedo (#dica) */
 #tabs button{position:relative;display:grid;place-items:center;width:20px;min-width:0;height:30px;margin:0;padding:0;border:0;background:none;color:#000;letter-spacing:0}
 #tabs button .ica{display:block;width:20px;height:20px;overflow:visible}
 #tabs button .nm,#lado .ib .nm{position:absolute;margin:0;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%);font-size:12px;line-height:14px;font-weight:400;white-space:nowrap;opacity:0;pointer-events:none}
 #lado .ib .nm{bottom:calc(100% - 4px);font-size:10px;line-height:13px}
 #tabs button:is(:hover,:focus-visible,[aria-selected=true]){color:#d8291f}
-@media (hover:none),(max-width:820px){#tabs button{width:36px!important;height:40px!important}#tabs button .ica{width:24px!important;height:24px!important}}
+@media (hover:none),(max-width:820px){:root{--topo:132px}#tabs button{width:36px!important;height:40px!important}#tabs button .ica{width:24px!important;height:24px!important}}
 /* ícone escolhido ou carregado: a cheio */
 #tabs button[aria-selected=true] .ica,#lado .ib:active .ica,details[open]>summary .ica{stroke-width:2.6!important}
 #tabs button,#lado .ib{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -89,7 +91,7 @@ main{position:relative;margin:0 auto;padding:150px 40px 90px var(--side);max-wid
 .b{border-bottom:2px solid var(--fio)}.b:hover{color:var(--fio)}
 .arm{color:var(--fio)}
 @media(max-width:820px){
- :root{--side:16px}h1{left:56px;font-size:20px;top:27px}#ini{left:12px;top:15px}#ini svg{width:38px}
+ :root{--side:16px;--topo:105px}h1{left:56px;font-size:20px;top:27px}#ini{left:12px;top:15px}#ini svg{width:38px}
  #estado{position:static}#tabs{left:16px;top:60px;gap:10px 16px}main{padding:112px 16px 70px 16px}
  #lado{top:auto;right:0;bottom:0;width:auto;flex-direction:row;justify-content:center;gap:0;padding-bottom:env(safe-area-inset-bottom,0px);background:#fff}#lado:has(#editar:not([hidden])){border-top:1px solid #000}#lado button{height:44px;padding:0 24px;font-size:13px}#lado #estado:not(:empty){padding:0 16px}
  .mom{display:block;margin-bottom:56px}.mom .m{height:230px}.mom .t{padding:34px 0 0 30px}.mom.um .m{height:110px}.mom.um .t{padding-top:0}
@@ -97,7 +99,7 @@ main{position:relative;margin:0 auto;padding:150px 40px 90px var(--side);max-wid
  .fila{padding-left:44px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style>html body #exp{display:none!important}html body #obras{position:absolute;z-index:3;left:222px;top:32px;margin:0;font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}@media(max-width:820px){html body #obras{left:56px;top:37px;font-size:12px;line-height:14px}}</style></head><body>
+</style><style>html body #exp{display:none!important}html body #obras{position:fixed;z-index:3;left:222px;top:32px;margin:0;font-size:15px;line-height:20px;white-space:nowrap;pointer-events:none}@media(max-width:820px){html body #obras{left:56px;top:37px;font-size:12px;line-height:14px}}</style></head><body>
 <!--a80pass-->
 <div id="a80pass"><svg></svg><b></b><i></i></div>
 <style>@layer a80p{html:has(#a80pass),html:has(#a80pass) body{overflow:hidden!important;scrollbar-gutter:auto!important}}#a80pass{position:fixed;inset:0;z-index:99999;cursor:pointer;background:#fff;overflow:hidden}#a80pass>svg{position:absolute;inset:0;width:100%;height:100%}#a80pass>b,#a80pass>i{position:absolute;left:0;top:0;color:#000;font:400 38px/1 Jost,"Century Gothic",Futura,system-ui,sans-serif;white-space:nowrap;transform-origin:0 0}#a80pass>i{white-space:normal;text-align:center;line-height:1.3;text-wrap:balance}#a80pass>a{position:absolute}#a80pass>nav{position:absolute;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 44px;transition:opacity .25s,visibility .25s}#a80pass button{all:unset;cursor:pointer;color:#000;font:400 clamp(17px,1.7vw,24px)/1.35 Jost,"Century Gothic",Futura,system-ui,sans-serif;padding:5px 0;transition:color .25s}#a80pass button:is(:hover,:focus-visible){color:color-mix(in srgb,#d8291f 58%,#000)}@layer a80p{h1{cursor:pointer!important;pointer-events:auto!important}}</style>
@@ -163,7 +165,7 @@ if(quieto&&!falta)fim();if(ESCOLHA||!quieto){
 </script>
 <!--/a80pass-->
 <a id="ini" href="../" aria-label="8a80'artes, página inicial"><svg viewBox="322 577 1288 778" aria-hidden="true"><circle cx="456.5" cy="711.3" r="127.3"/><circle cx="456.5" cy="966" r="127.3"/><circle cx="456.5" cy="1220.6" r="127.3"/><circle cx="711.2" cy="966" r="127.3"/><circle cx="966" cy="711.3" r="127.3"/><circle cx="966" cy="966" r="127.3"/><circle cx="1348" cy="842.5" r="245.4"/><path d="M583.9 1093.3V1348M583.9 1220.6A127.3 127.3 0 0 1 711.2 1093.3"/><path d="M838.6 838.6V1220.6a127.3 127.3 0 0 0 254.7 0M711.2 1093.3H1093.3"/><path d="M1348 1220.6a127.3 127.3 0 0 0-254.7 0A127.3 127.3 0 0 0 1220.6 1348H1271.6"/><path d="M1093.3 1220.6H1475.3A127.3 127.3 0 0 1 1602.6 1348M1348 1220.6A127.3 127.3 0 0 1 1475.3 1093.3"/></svg></a>
-<h1><button type="button">Vita'Art</button></h1><p id="obras">Ainda em construção...</p><span id="a80cred"><span title="Versão">V1.26-12-29-2</span> por <a href="mailto:geral@8a80artes.pt">8a80artes</a> no Claude Pro</span>
+<h1><button type="button">Vita'Art</button></h1><p id="obras">Ainda em construção...</p><span id="a80cred"><span title="Versão">V1.26-12-29-3</span> por <a href="mailto:geral@8a80artes.pt">8a80artes</a> no Claude Pro</span>
 <div id="tabs" role="tablist"><button role="tab" data-t="percurso" aria-selected="true"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><circle cx="19" cy="4.5" r="2.6"/></g><circle cx="4.8" cy="19" r="2.3"/><path d="M7.1 19H15a4 4 0 0 0 0-8H9a3.25 3.25 0 0 1 0-6.5h7.5"/></svg><span class="nm">Percurso</span></button><button role="tab" data-t="ami" aria-selected="false"><svg class="ica" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g fill="#d8291f" stroke="none"><path d="M12 14c-2.3-1.5-4-3-4-4.8A2.05 2.05 0 0 1 12 8.3a2.05 2.05 0 0 1 4 .9c0 1.8-1.7 3.3-4 4.8z"/></g><path d="M3 4h18v12.5h-8.5L7.5 21v-4.5H3z"/></svg><span class="nm">Amigos</span></button></div>
 <main id="percurso" role="tabpanel">
 <svg id="fio" aria-hidden="true"><path/></svg>
@@ -336,12 +338,12 @@ document.addEventListener('focusin',e=>{const n=alvo(e.target);if(n&&n.matches('
 #desce{position:fixed;left:50%;bottom:30px;z-index:4;translate:-50% 0;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;color:var(--fio)}
 #desce svg{display:block;width:20px;height:20px}#desce:hover{color:#000}
 @media(max-width:820px){#desce{bottom:env(safe-area-inset-bottom,0px)}}
-@media print{#desce{display:none!important}}
+@media print{#desce,body::before{display:none!important}#ini,h1,#a80cred,#tabs{position:absolute}}
 </style>
 <button type="button" id="desce" aria-label="Descer" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3L7 11L13 3Z" fill="currentColor"/></svg></button>
 <script>
 {const b=document.getElementById('desce'),R=document.documentElement,ve=()=>{b.hidden=scrollY+innerHeight>R.scrollHeight-60};
-b.addEventListener('click',()=>{const n=[...document.querySelectorAll('main:not([hidden]) .mom')].map(m=>m.getBoundingClientRect().top-40).find(y=>y>innerHeight*.3);scrollBy({top:Math.min(n??1e9,innerHeight*.8),behavior:quieto?'auto':'smooth'})});
+b.addEventListener('click',()=>{const n=[...document.querySelectorAll('main:not([hidden]) .mom')].map(m=>m.getBoundingClientRect().top-150).find(y=>y>innerHeight*.3);scrollBy({top:Math.min(n??1e9,innerHeight*.8),behavior:quieto?'auto':'smooth'})});
 addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);new ResizeObserver(ve).observe(document.body);ve()}
 </script>
 <style id="a80linhas">
